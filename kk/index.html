@@ -17,7 +17,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .b{min-height:44px;border:0;border-radius:10px;padding:9px 18px;font-weight:600;background:var(--c);color:var(--on)}.b.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.b:hover{filter:brightness(.94)}.b:disabled{opacity:.45;cursor:default}
 input:not([type=range]):not([type=radio]),select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:6px 10px;font-size:16px}
 input[type=range]{width:100%;height:32px;accent-color:var(--tc);margin:0;display:block}:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
-.katex{font-size:1.1em}.katex-display{margin:12px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:left}.katex-display>.katex{text-align:left}
+.katex{font-size:1.1em}.katex-display{margin:12px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:left}.katex-display>.katex{text-align:left}.katex-display>.katex{white-space:normal}.katex-display>.katex>.katex-html>.base{margin-block:3px}@media(max-width:480px){.scroll table{font-size:15px}.scroll th,.scroll td{padding-right:8px}}.chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0;padding:4px 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -160,7 +160,7 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 <section class="st"><h3>Өмірлік жағдай</h3><div><p>Сіз бен досыңыздың арасы 300 км, екеуіңіз бір уақытта бір-біріңізге қарай шығасыздар. Сіздің жылдамдығыңыз 70 км/сағ, досыңыздікі 80 км/сағ. Жол бойындағы кафеден үстелге қай уақытқа тапсырыс беру керек?</p></div></section>
 <section class="st"><h3>Қарапайым түсіндірме</h3><div><p>Көліктерді емес, олардың арасындағы аралықты бақылаңыз. Бірінші сағатта сіз бұл аралықтың 70 км-ін өз жағыңыздан, досыңыз 80 км-ін өз жағынан «жейді». Бірге ол әр сағатта 150 км-ге қысқарады.</p><p>Енді досыңыз сіздің алдыңызда, сол бағытта келе жатыр деп елестетіңіз. Сіз бір сағатта аралықты өз километрлеріңізге қысқартасыз, бірақ ол сол сағатта оны өз километрлеріне қайта ұзартады. Тек айырма ғана қалады.</p></div></section>
 <section class="st"><h3>Математикалық модель</h3><div><p><b>Жылдамдық</b> — уақыт бірлігінде қандай жол жүрілгенін көрсетеді. Тұрақты $v$ жылдамдықпен $t$ уақытта жүрілген жол:</p><div class="f">$$S=v\cdot t,\qquad v=\frac{S}{t},\qquad t=\frac{S}{v}$$</div><p><b>Салыстырмалы жылдамдық</b> — екі нысанның арақашықтығы уақыт бірлігінде қаншаға өзгеретінін көрсетеді. Қашықтық азайса, оны жақындау жылдамдығы, артса, алшақтау жылдамдығы деп атайды.</p>
-<div class="scroll"><table><tr><th>Қозғалыс<th>Қашықтық<th>Жылдамдық</tr><tr><td>Бір-біріне қарай<td>азаяды<td>$v_1+v_2$</tr><tr><td>Қарама-қарсы жаққа<td>артады<td>$v_1+v_2$</tr><tr><td>Қуу, $v_1>v_2$<td>азаяды<td>$v_1-v_2$</tr><tr><td>Бір бағытта, артта қала отырып<td>артады<td>$v_1-v_2$</tr></table></div></div></section>
+<div class="scroll"><table><tr><th>Қозғалыс<th>Қашықтық<th>Жылдамдық</tr><tr><td>Бір-біріне қарай<td>азаяды<td>$v_1+v_2$</tr><tr><td>Алшақтап<td>артады<td>$v_1+v_2$</tr><tr><td>Қуу, $v_1>v_2$<td>азаяды<td>$v_1-v_2$</tr><tr><td>Бір бағытта, артта қала отырып<td>артады<td>$v_1-v_2$</tr></table></div></div></section>
 <section class="st"><h3>Формулаларды қорытып шығару</h3><div><p><b>Бір-біріне қарай.</b> $t$ уақытта бірінші $v_1t$, екінші $v_2t$ жол жүрді. Кездескен сәтте олар бірге бүкіл $S$ жолды жүріп өтті:</p><div class="f">$$v_1t+v_2t=S\;\Rightarrow\;(v_1+v_2)\,t=S\;\Rightarrow\;t=\frac{S}{v_1+v_2}$$</div><p><b>Қуу.</b> Қуып жетуші екіншінің бүкіл жолын және бастапқы $S$ аралығын жүріп өтті:</p><div class="f">$$v_1t=v_2t+S\;\Rightarrow\;(v_1-v_2)\,t=S\;\Rightarrow\;t=\frac{S}{v_1-v_2}$$</div><p>Егер $v_1\le v_2$ болса, аралық қысқармайды және қуып жету мүмкін емес. Формула бұл туралы ескертеді: бөлімінде нөл немесе теріс сан тұрады.</p><p><b>Алшақтау.</b> Пайымдау дәл сондай, тек аралық бастапқы $S_0$-ден өседі:</p><div class="f">$$S=S_0+v_{\text{алш}}\cdot t$$</div></div></section>
 <section class="st full"><h3>Жанды модель</h3>
 <div class="lab"><h4>Екі автомобиль</h4><div class="seg" id="mvmode"><button data-v="toward" aria-pressed="true">Бір-біріне қарай</button><button data-v="apart" aria-pressed="false">Қарама-қарсы жаққа</button><button data-v="chase" aria-pressed="false">Қуу</button><button data-v="same" aria-pressed="false">Бір бағытта</button></div>
@@ -205,7 +205,7 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 <section class="st"><h3>Өмірлік жағдай</h3><div><p>Бір шебер дуалды 6 сағатта, екіншісі 3 сағатта бояйды. Бірге кіріссе, қашан бітіреді? 9 сағатта да, 4,5 сағатта да емес екені анық: бірге ең жылдам шеберден де тезірек болуы керек.</p></div></section>
 <section class="st"><h3>Қарапайым түсіндірме</h3><div><p>Бір сағатта не жасалғанын қараңыз. Бірінші дуалдың алтыдан бірін, екінші үштен бірін бояп үлгереді. Бірге бір сағатта жартысы дайын. Демек, бүкіл дуалға 2 сағат кетеді.</p><p>Бұл — бір-біріне қарай қозғалыс есебінің дәл өзі: жолдың орнына жұмыс, ал әрқайсысы оны өз шетінен бастайды.</p></div></section>
 <section class="st"><h3>Математикалық модель</h3><div><p><b>Өнімділік</b> $p$ — уақыт бірлігінде жасалған жұмыс көлемі, яғни жұмыстың «жылдамдығы». $t$ уақытта орындалған көлем:</p><div class="f">$$A=p\cdot t,\qquad p=\frac{A}{t},\qquad t=\frac{A}{p}$$</div><p>Көлем белгісіз болса («дуалды бояу»), бүкіл жұмыс бірге тең деп алынады. Сонда жұмысты $t$ сағатта бітіретін адам бір сағатта $\dfrac1t$ бөлігін жасайды.</p></div></section>
-<section class="st"><h3>Формулаларды қорытып шығару</h3><div><p>Орындаушылар $t$ сағат бір мезгілде істейді және бір-біріне кедергі жасамайды. Бірінші $p_1t$, екінші $p_2t$ жасады, ал бірге бүкіл жұмысты:</p><div class="f">$$p_1t+p_2t=A\;\Rightarrow\;t=\frac{A}{p_1+p_2}$$</div><p>$A=1$, $p_1=\dfrac1{t_1}$, $p_2=\dfrac1{t_2}$ деп қоямыз:</p><div class="f">$$\frac1t=\frac1{t_1}+\frac1{t_2}$$</div><p>Үшінші орындаушы тағы бір қосылғыш қосады. Ал біреу кейін келсе немесе ерте кетсе, уақытты құрамы өзгермейтін аралықтарға бөліп, жасалғанын қосыңыз:</p><div class="f">$$p_1\cdot(\text{біріншінің уақыты})+p_2\cdot(\text{екіншінің уақыты})=A$$</div></div></section>
+<section class="st"><h3>Формулаларды қорытып шығару</h3><div><p>Орындаушылар $t$ сағат бір мезгілде істейді және бір-біріне кедергі жасамайды. Бірінші $p_1t$, екінші $p_2t$ жасады, ал бірге бүкіл жұмысты:</p><div class="f">$$p_1t+p_2t=A\;\Rightarrow\;t=\frac{A}{p_1+p_2}$$</div><p>$A=1$, $p_1=\dfrac1{t_1}$, $p_2=\dfrac1{t_2}$ деп қоямыз:</p><div class="f">$$\frac1t=\frac1{t_1}+\frac1{t_2}$$</div><p>Үшінші орындаушы тағы бір қосылғыш қосады. Ал біреу кейін келсе немесе ерте кетсе, уақытты құрамы өзгермейтін аралықтарға бөліп, жасалғанын қосыңыз:</p><div class="f">$${p_1\cdot(\text{біріншінің уақыты})}+{p_2\cdot(\text{екіншінің уақыты})}=A$$</div></div></section>
 <section class="st full"><h3>Жанды модель</h3>
 <div class="lab"><h4>Бригада бөлшек жасайды</h4><div class="seg" id="wkn"><button data-v="2" aria-pressed="true">Екі орындаушы</button><button data-v="3" aria-pressed="false">Үш орындаушы</button></div><div id="wkbar" style="position:relative;height:56px;background:#fff;border:3px solid var(--ink);border-radius:12px;overflow:hidden;display:flex"></div>
 <div class="row" style="margin-top:12px;align-items:center"><button class="b" id="wkplay">Жұмысты бастау</button><button class="b o" id="wkreset">Басынан</button><label class="ctl" style="flex:1 1 220px">Уақыт: <output id="wkto"></output><input type="range" id="wkt" min="0" max="1000" value="0" aria-label="Жұмыс уақыты"></label></div>
@@ -243,12 +243,12 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 @media(prefers-reduced-motion:reduce){#rick.on #rickb,#mic.hit,#micm.on{animation:none}}
 </style>
 <div id="rick" role="dialog" aria-modal="true" aria-label="Микрофон" inert><p>Never gonna…</p><div id="rickb"><div id="rickv"></div></div><p id="rickno" hidden>Видео жүктелмеді. Бүгін жолыңыз болды.</p><button class="b" id="rickx" type="button">Жарайды, математикаға оралайық</button></div>
-<script src="../config.js?v=16"></script>
-<script src="store.js?v=16"></script>
-<script src="app.js?v=16"></script>
-<script src="visuals.js?v=16"></script>
-<script src="scenes.js?v=16"></script>
-<script src="../models.js?v=16"></script>
-<script src="explain.js?v=16"></script>
-<script src="../rick.js?v=16"></script>
+<script src="../config.js?v=17"></script>
+<script src="store.js?v=17"></script>
+<script src="app.js?v=17"></script>
+<script src="visuals.js?v=17"></script>
+<script src="scenes.js?v=17"></script>
+<script src="../models.js?v=17"></script>
+<script src="explain.js?v=17"></script>
+<script src="../rick.js?v=17"></script>
 </body></html>

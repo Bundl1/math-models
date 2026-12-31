@@ -17,7 +17,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .b{min-height:44px;border:0;border-radius:10px;padding:9px 18px;font-weight:600;background:var(--c);color:var(--on)}.b.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.b:hover{filter:brightness(.94)}.b:disabled{opacity:.45;cursor:default}
 input:not([type=range]):not([type=radio]),select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:6px 10px;font-size:16px}
 input[type=range]{width:100%;height:32px;accent-color:var(--tc);margin:0;display:block}:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
-.katex{font-size:1.1em}.katex-display{margin:12px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:left}.katex-display>.katex{text-align:left}
+.katex{font-size:1.1em}.katex-display{margin:12px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:left}.katex-display>.katex{text-align:left}.katex-display>.katex{white-space:normal}.katex-display>.katex>.katex-html>.base{margin-block:3px}@media(max-width:480px){.scroll table{font-size:15px}.scroll th,.scroll td{padding-right:8px}}.chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0;padding:4px 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -160,7 +160,7 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 <section class="st"><h3>Жизненная ситуация</h3><div><p>Вы с другом живёте в 300 км друг от друга и выезжаете одновременно навстречу. Вы едете со скоростью 70 км/ч, он 80 км/ч. Когда заказывать столик в кафе на трассе?</p></div></section>
 <section class="st"><h3>Интуитивное объяснение</h3><div><p>Следите не за машинами, а за промежутком между ними. За первый час вы «съедаете» 70 км этого промежутка со своей стороны, а друг 80 км со своей. Вместе он сокращается на 150 км за каждый час.</p><p>Теперь представьте, что друг едет впереди вас в ту же сторону. Вы за час сокращаете промежуток на свои километры, но он за тот же час снова его увеличивает на свои. Остаётся только разница.</p></div></section>
 <section class="st"><h3>Математическая модель</h3><div><p><b>Скорость</b> показывает, какой путь пройден за единицу времени. При постоянной скорости $v$ за время $t$ пройден путь:</p><div class="f">$$S=v\cdot t,\qquad v=\frac{S}{t},\qquad t=\frac{S}{v}$$</div><p><b>Относительная скорость</b> показывает, на сколько меняется расстояние между двумя объектами за единицу времени. Если оно сокращается, её называют скоростью сближения, если растёт, скоростью удаления.</p>
-<div class="scroll"><table><tr><th>Движение<th>Расстояние<th>Скорость</tr><tr><td>Навстречу<td>сокращается<td>$v_1+v_2$</tr><tr><td>В противоположные стороны<td>растёт<td>$v_1+v_2$</tr><tr><td>Вдогонку, $v_1>v_2$<td>сокращается<td>$v_1-v_2$</tr><tr><td>В одном направлении с отставанием<td>растёт<td>$v_1-v_2$</tr></table></div></div></section>
+<div class="scroll"><table><tr><th>Движение<th>Расстояние<th>Скорость</tr><tr><td>Навстречу<td>сокращается<td>$v_1+v_2$</tr><tr><td>Врозь<td>растёт<td>$v_1+v_2$</tr><tr><td>Вдогонку, $v_1>v_2$<td>сокращается<td>$v_1-v_2$</tr><tr><td>В одном направлении с отставанием<td>растёт<td>$v_1-v_2$</tr></table></div></div></section>
 <section class="st"><h3>Выведение формул</h3><div><p><b>Навстречу.</b> За время $t$ первый прошёл $v_1t$, второй $v_2t$. В момент встречи они вместе прошли весь путь $S$:</p><div class="f">$$v_1t+v_2t=S\;\Rightarrow\;(v_1+v_2)\,t=S\;\Rightarrow\;t=\frac{S}{v_1+v_2}$$</div><p><b>Вдогонку.</b> Догоняющий прошёл весь путь второго и ещё начальный промежуток $S$:</p><div class="f">$$v_1t=v_2t+S\;\Rightarrow\;(v_1-v_2)\,t=S\;\Rightarrow\;t=\frac{S}{v_1-v_2}$$</div><p>Если $v_1\le v_2$, промежуток не сокращается, и догнать не получится. Формула об этом предупреждает: в знаменателе ноль или отрицательное число.</p><p><b>Удаление.</b> Рассуждение такое же, только промежуток растёт от начального $S_0$:</p><div class="f">$$S=S_0+v_{\text{уд}}\cdot t$$</div></div></section>
 <section class="st full"><h3>Живая модель</h3>
 <div class="lab"><h4>Два автомобиля</h4><div class="seg" id="mvmode"><button data-v="toward" aria-pressed="true">Навстречу</button><button data-v="apart" aria-pressed="false">В противоположные стороны</button><button data-v="chase" aria-pressed="false">Вдогонку</button><button data-v="same" aria-pressed="false">В одном направлении</button></div>
@@ -205,7 +205,7 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 <section class="st"><h3>Жизненная ситуация</h3><div><p>Один мастер красит забор за 6 часов, другой за 3 часа. Если они возьмутся вместе, когда закончат? Точно не за 9 часов и не за 4,5: вместе должно быть быстрее, чем у самого быстрого.</p></div></section>
 <section class="st"><h3>Интуитивное объяснение</h3><div><p>Посмотрите, что сделано за один час. Первый успевает шестую часть забора, второй третью часть. Вместе за час готова половина. Значит, весь забор займёт 2 часа.</p><p>Это та же задача, что и движение навстречу: работа вместо дороги, а каждый проходит её со своего конца.</p></div></section>
 <section class="st"><h3>Математическая модель</h3><div><p><b>Производительность</b> $p$ — это объём работы за единицу времени, то есть «скорость» работы. За время $t$ выполнен объём:</p><div class="f">$$A=p\cdot t,\qquad p=\frac{A}{t},\qquad t=\frac{A}{p}$$</div><p>Если объём неизвестен («покрасить забор»), всю работу принимают за единицу. Тогда тот, кто справляется за $t$ часов, за час делает $\dfrac1t$ часть.</p></div></section>
-<section class="st"><h3>Выведение формул</h3><div><p>Исполнители работают одновременно $t$ часов и не мешают друг другу. Первый сделал $p_1t$, второй $p_2t$, а вместе всю работу:</p><div class="f">$$p_1t+p_2t=A\;\Rightarrow\;t=\frac{A}{p_1+p_2}$$</div><p>Поставим $A=1$, $p_1=\dfrac1{t_1}$, $p_2=\dfrac1{t_2}$:</p><div class="f">$$\frac1t=\frac1{t_1}+\frac1{t_2}$$</div><p>Третий исполнитель добавляет ещё одно слагаемое. А если кто-то пришёл позже или ушёл раньше, разбейте время на отрезки, где состав не меняется, и сложите сделанное:</p><div class="f">$$p_1\cdot(\text{время первого})+p_2\cdot(\text{время второго})=A$$</div></div></section>
+<section class="st"><h3>Выведение формул</h3><div><p>Исполнители работают одновременно $t$ часов и не мешают друг другу. Первый сделал $p_1t$, второй $p_2t$, а вместе всю работу:</p><div class="f">$$p_1t+p_2t=A\;\Rightarrow\;t=\frac{A}{p_1+p_2}$$</div><p>Поставим $A=1$, $p_1=\dfrac1{t_1}$, $p_2=\dfrac1{t_2}$:</p><div class="f">$$\frac1t=\frac1{t_1}+\frac1{t_2}$$</div><p>Третий исполнитель добавляет ещё одно слагаемое. А если кто-то пришёл позже или ушёл раньше, разбейте время на отрезки, где состав не меняется, и сложите сделанное:</p><div class="f">$${p_1\cdot(\text{время первого})}+{p_2\cdot(\text{время второго})}=A$$</div></div></section>
 <section class="st full"><h3>Живая модель</h3>
 <div class="lab"><h4>Бригада делает детали</h4><div class="seg" id="wkn"><button data-v="2" aria-pressed="true">Два исполнителя</button><button data-v="3" aria-pressed="false">Три исполнителя</button></div><div id="wkbar" style="position:relative;height:56px;background:#fff;border:3px solid var(--ink);border-radius:12px;overflow:hidden;display:flex"></div>
 <div class="row" style="margin-top:12px;align-items:center"><button class="b" id="wkplay">Начать работу</button><button class="b o" id="wkreset">Сначала</button><label class="ctl" style="flex:1 1 220px">Время: <output id="wkto"></output><input type="range" id="wkt" min="0" max="1000" value="0" aria-label="Время работы"></label></div>
@@ -243,12 +243,12 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 @media(prefers-reduced-motion:reduce){#rick.on #rickb,#mic.hit,#micm.on{animation:none}}
 </style>
 <div id="rick" role="dialog" aria-modal="true" aria-label="Микрофон" inert><p>Never gonna…</p><div id="rickb"><div id="rickv"></div></div><p id="rickno" hidden>Видео не загрузилось. Сегодня вам повезло.</p><button class="b" id="rickx" type="button">Ладно, вернёмся к математике</button></div>
-<script src="config.js?v=16"></script>
-<script src="store.js?v=16"></script>
-<script src="app.js?v=16"></script>
-<script src="visuals.js?v=16"></script>
-<script src="scenes.js?v=16"></script>
-<script src="models.js?v=16"></script>
-<script src="explain.js?v=16"></script>
-<script src="rick.js?v=16"></script>
+<script src="config.js?v=17"></script>
+<script src="store.js?v=17"></script>
+<script src="app.js?v=17"></script>
+<script src="visuals.js?v=17"></script>
+<script src="scenes.js?v=17"></script>
+<script src="models.js?v=17"></script>
+<script src="explain.js?v=17"></script>
+<script src="rick.js?v=17"></script>
 </body></html>

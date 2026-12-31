@@ -43,7 +43,8 @@ const mark=s=>s.replace(/\\text\{[^}]*\}|\\(?:[a-zA-Z]+|.)|[A-Za-z](?:_(?:\{(?:[
 // ---- формулы
 const dec=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 const tex=(s,b)=>{s=dec(s);if(!window.katex)return`<i>${s.replace(/\\[dt]?frac(\d|\{[^{}]*\})(\d|\{[^{}]*\})/g,'($1)/($2)').replace(/\\cdot/g,'·').replace(/\\Rightarrow/g,'⇒').replace(/\\text/g,'').replace(/\\[a-z]+|\\./g,' ').replace(/[{}]/g,'').replace(/</g,'&lt;')}</i>`;return katex.renderToString(mark(s),{displayMode:!!b,throwOnError:false,strict:false,trust:c=>c.command=='\\htmlData'})};
-const tx=s=>s.replace(/\$\$([^$]+)\$\$/g,(_,m)=>tex(m,1)).replace(/\$([^$]+)\$/g,(_,m)=>tex(m));
+// цепочка с ⇒ делится на шаги: на узком экране каждый шаг встаёт на свою строку; знак после короткой формулы не отрывается
+const tx=s=>s.replace(/\$\$([^$]+)\$\$/g,(_,m)=>{const p=m.split(/\\;\\Rightarrow\\;/);return p.length<2?tex(m,1):`<span class="chain">${p.map((x,i)=>`<span>${tex((i?'\\Rightarrow\\;':'')+'\\displaystyle '+x)}</span>`).join('')}</span>`}).replace(/\$([^$]+)\$([,.;:!?)]*)/g,(_,m,z)=>z&&m.length<13?`<span style="white-space:nowrap">${tex(m)}${z}</span>`:tex(m)+z);
 const nob=s=>s.replace(/км\/ч/g,'км/\u2060ч').replace(/(\d) (км|м|см|г|ч|мин)(?![а-яё])/g,'$1\u00a0$2');
 document.querySelectorAll('main p,main li,main .f,main td,main s,main .er span').forEach(e=>{if(e.innerHTML.includes('$'))e.innerHTML=tx(e.innerHTML)});
 const eq=(x,d=2)=>Math.abs(x*10**d-Math.round(x*10**d))<1e-6?'=':'\\approx ';
