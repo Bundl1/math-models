@@ -100,7 +100,7 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 <div id="sym" role="status" hidden></div>
 <div id="nav"><div class="w"><nav id="links" aria-label="Тараулар"></nav><button id="tot" aria-live="polite"></button></div><div id="bar"></div></div>
 <div id="hero"><div class="w">
-<div class="top"><a id="lang" href="../" lang="ru" hreflang="ru">Русский</a><h1>Масштаб, қозғалыс, ерітінділер және жұмыс</h1>
+<div class="top"><div id="toprow"><a id="lang" href="../" lang="ru" hreflang="ru">Русский</a><button id="mic" type="button" aria-label="Микрофон"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="lv" d="M16 21a5 5 0 0 1-5-5V8a5 5 0 0 1 10 0v8a5 5 0 0 1-5 5z"/><path d="M16 21a5 5 0 0 1-5-5V8a5 5 0 0 1 10 0v8a5 5 0 0 1-5 5zM6 15.5a10 10 0 0 0 20 0M16 25.5V30M11 30h10"/></svg></button></div><h1>Масштаб, қозғалыс, ерітінділер және жұмыс</h1>
 <p>Төрт тақырып әртүрлі көрінгенімен, құрылысы бірдей: «бірлікке келетін» шама бар (сантиметрдегі метр, сағаттағы километр, жүз грамдағы грамм, сағаттағы бөлшек), оны мөлшерге көбейтеді. Жүгірткілерді жылжытыңыз, не өзгеретінін бақылаңыз, сонда формулалар өздігінен түсінікті болады.</p></div>
 <div id="toc">
 <a class="ch-scale" href="#scale"><svg viewBox="0 0 260 150"><path d="M0 0h260v150H0z" fill="#dfe8cf"/><path d="M-5 40C60 20 80 90 140 74S220 110 265 92" fill="none" stroke="#7fb9ee" stroke-width="16"/><path d="M0 128 90 96 170 120 260 40M90 96 74 0" fill="none" stroke="#fff" stroke-width="7"/><path d="M40 114 90 96 170 120 212 82" class="da" fill="none" stroke="#2440d8" stroke-width="4" stroke-dasharray="12 10"/><circle cx="40" cy="114" r="8" fill="#2440d8"/><path d="M212 84c-18-22-14-38 0-38s18 16 0 38z" fill="#d93a16"/><circle cx="212" cy="59" r="5" fill="#fff"/></svg><b>Масштаб</b><span>Карталар мен навигаторлар, пәтер пландары, бөлшек сызбалары, модельдер</span></a>
@@ -232,21 +232,23 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 <div class="ch-move"><h3>Қозғалыс</h3><p>Жол: $S=v\cdot t$</p><p>Бір-біріне қарай және алшақтағанда: $v_{\text{сал}}=v_1+v_2$</p><p>Бір бағытта: $v_{\text{сал}}=v_1-v_2$, мұнда $v_1>v_2$</p><p>Кездескенге дейінгі уақыт: $t=\dfrac{S}{v_{\text{сал}}}$</p></div>
 <div class="ch-mix"><h3>Ерітінділер</h3><p>Концентрация: $p=\dfrac{m_{\text{з}}}{m}\cdot100\%$</p><p>Заттың массасы: $m_{\text{з}}=\dfrac{p}{100}\cdot m$</p><p>Су құйылса не буланса: $m_{\text{з}}$ өзгермейді</p><p>Қоспа: $p=\dfrac{p_1m_1+p_2m_2}{m_1+m_2}$</p></div>
 <div class="ch-work"><h3>Жұмыс</h3><p>Көлемі: $A=p\cdot t$</p><p>Бірге: $t=\dfrac{A}{p_1+p_2}$</p><p>Әрқайсысының уақыты арқылы: $\dfrac1t=\dfrac1{t_1}+\dfrac1{t_2}$</p><p>Уақыттары әртүрлі болса: $p_1\cdot(\text{біріншінің уақыты})+p_2\cdot(\text{екіншінің уақыты})=A$</p></div></div><a class="b" href="#test" style="display:inline-flex;align-items:center;text-decoration:none">Қорытынды тестке →</a></div></section>
-<section id="test"><div class="w"><h2>Қорытынды тест</h2><p>Барлық тақырып бойынша 12 сұрақ, ең көбі 16 ұпай. Өткізіп алған сұрақ қате деп есептеледі.</p><p id="tnote" style="font-weight:600"></p><div id="res" aria-live="polite"></div><div id="qs"></div><div class="row"><button class="b" id="tfin">Тестті аяқтау</button><button class="b o" id="tre">Қайта бастау</button><button class="b o" id="cheat" type="button">Тест жауаптары</button></div></div></section>
+<section id="test"><div class="w"><h2>Қорытынды тест</h2><p>Барлық тақырып бойынша 12 сұрақ, ең көбі 16 ұпай. Өткізіп алған сұрақ қате деп есептеледі.</p><p id="tnote" style="font-weight:600"></p><div id="res" aria-live="polite"></div><div id="qs"></div><div class="row"><button class="b" id="tfin">Тестті аяқтау</button><button class="b o" id="tre">Қайта бастау</button></div></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <style>
+#toprow{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}#toprow #lang{margin:0}
+#mic{width:52px;height:52px;padding:10px;border:2px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#mic svg{display:block;width:100%;height:100%;overflow:visible}#mic path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}#mic .lv{fill:#d93a16;stroke:none;clip-path:inset(calc(100% - var(--n,0)*20%) 0 0 0);transition:clip-path .2s}#mic.hit{animation:mic .3s}@keyframes mic{30%{transform:scale(1.18) rotate(-9deg)}65%{transform:scale(1.1) rotate(9deg)}}
 #rick{position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:16px;padding:16px;background:#14183aee;color:#fff;text-align:center;opacity:0;pointer-events:none}#rick.on{opacity:1;pointer-events:auto}
 #rickb{width:min(92vw,800px,120vh);aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}#rickb iframe{display:block;width:100%;height:100%;border:0}#rick p{margin:0;max-width:34ch;font:800 22px/1.3 Onest,sans-serif;color:#fff}#rick p[hidden]{display:none}#rick.on #rickb{animation:exi .35s cubic-bezier(.2,1.3,.5,1)}
-@media(prefers-reduced-motion:reduce){#rick.on #rickb{animation:none}}
+@media(prefers-reduced-motion:reduce){#rick.on #rickb,#mic.hit{animation:none}}
 </style>
-<div id="rick" role="dialog" aria-modal="true" aria-label="Тест жауаптары" inert><p>Барлық сұрақтың жауабы: формулаларды үйреніңіз!</p><div id="rickb"><div id="rickv"></div></div><p id="rickno" hidden>Видео жүктелмеді. Бүгін жолыңыз болды.</p><button class="b" id="rickx" type="button">Жарайды, өзім шешемін</button></div>
-<script src="../config.js?v=11"></script>
-<script src="store.js?v=11"></script>
-<script src="app.js?v=11"></script>
-<script src="visuals.js?v=11"></script>
-<script src="scenes.js?v=11"></script>
-<script src="../models.js?v=11"></script>
-<script src="explain.js?v=11"></script>
-<script src="../rick.js?v=11"></script>
+<div id="rick" role="dialog" aria-modal="true" aria-label="Микрофон" inert><p>Микрофон тексерілді, өте жақсы естіледі!</p><div id="rickb"><div id="rickv"></div></div><p id="rickno" hidden>Видео жүктелмеді. Бүгін жолыңыз болды.</p><button class="b" id="rickx" type="button">Жарайды, математикаға оралайық</button></div>
+<script src="../config.js?v=12"></script>
+<script src="store.js?v=12"></script>
+<script src="app.js?v=12"></script>
+<script src="visuals.js?v=12"></script>
+<script src="scenes.js?v=12"></script>
+<script src="../models.js?v=12"></script>
+<script src="explain.js?v=12"></script>
+<script src="../rick.js?v=12"></script>
 </body></html>

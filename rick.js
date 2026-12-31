@@ -1,4 +1,5 @@
-// Приманка «Ответы к тесту». Плеер YouTube готовится заранее: без звука запускается, набирает буфер и встаёт на начало.
+// Шутка: пять нажатий на микрофон вверху страницы. Сам микрофон устройства не используется.
+// Плеер YouTube готовится с первого нажатия: без звука запускается, набирает буфер и встаёт на начало.
 {
 const $ = i => document.getElementById(i), box = $('rick'), ID = 'dQw4w9WgXcQ'; let p = null, open = false, asked = false, timer = 0;
 const load = () => {
@@ -13,8 +14,9 @@ const fail = () => { $('rickno').hidden = false; };
 const sing = () => { p.seekTo(0, true); p.unMute(); p.setVolume(60); p.playVideo();
   // если браузер не разрешил звук без нажатия, играем тихо: звук включается в самом плеере
   timer = setTimeout(() => { if (open && ![1, 3].includes(p.getPlayerState())) { p.mute(); p.playVideo(); } }, 1800); };
-const shut = () => { open = false; clearTimeout(timer); box.classList.remove('on'); box.inert = true; document.documentElement.style.overflow = ''; if (p?.ok) p.pauseVideo(); $('cheat').focus({ preventScroll: true }); };
-$('cheat').onclick = () => { open = true; $('rickno').hidden = true; box.inert = false; box.classList.add('on'); document.documentElement.style.overflow = 'hidden'; $('rickx').focus(); load(); if (p?.bad) fail(); else if (p?.ok) sing(); };
+const shut = () => { open = false; clearTimeout(timer); box.classList.remove('on'); box.inert = true; document.documentElement.style.overflow = ''; if (p?.ok) p.pauseVideo(); $('mic').focus({ preventScroll: true }); };
+const show = () => { open = true; $('rickno').hidden = true; box.inert = false; box.classList.add('on'); document.documentElement.style.overflow = 'hidden'; $('rickx').focus(); load(); if (p?.bad) fail(); else if (p?.ok) sing(); };
+let n = 0, idle = 0; const level = k => { n = k; mic.style.setProperty('--n', n); }, mic = $('mic');
+mic.onclick = () => { load(); clearTimeout(idle); level(n + 1); mic.classList.remove('hit'); void mic.offsetWidth; mic.classList.add('hit'); if (n >= 5) { show(); setTimeout(() => level(0), 400); } else idle = setTimeout(() => level(0), 5000); };
 $('rickx').onclick = shut; document.addEventListener('keydown', e => { if (e.key == 'Escape' && open) shut(); });
-const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '1200px 0px' }); io.observe($('cheat'));
 }
