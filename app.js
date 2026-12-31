@@ -1,9 +1,47 @@
 {
 const $=i=>document.getElementById(i),R=String.raw,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const f=(x,d=2)=>(+(+x).toFixed(d)).toLocaleString('ru-RU',{maximumFractionDigits:d}),T=(x,d=2)=>f(x,d).replace(',','{,}').replace(/\s/g,'\\,').replace('−','-');
+// ---- обозначения: буква → [название, что это простыми словами, единицы]
+const SY={scale:{
+ 'l':['Расстояние на карте','Длина отрезка на карте или плане. Её измеряют линейкой.','см, мм'],
+ 'L':['Реальное расстояние','Длина того же отрезка на местности.','м, км (для расчёта переводим в см)'],
+ 'M':['Во сколько раз уменьшили','Число после двоеточия в масштабе. Для 1 : 50 000 это 50 000.','без единиц'],
+ 'S_реал':['Реальная площадь','Площадь комнаты или участка на самом деле.','м²'],
+ 'S_план':['Площадь на плане','Площадь той же фигуры на чертеже.','см²']},
+move:{
+ 'S':['Расстояние','Пройденный путь или промежуток между двумя объектами.','км, м'],
+ 'S_0':['Начальное расстояние','Промежуток между объектами в момент, когда начали считать время.','км, м'],
+ 'v':['Скорость','Какой путь проходят за единицу времени.','км/ч, м/с'],
+ 't':['Время движения','Сколько времени объекты едут или идут.','ч, мин'],
+ 'v_1':['Скорость первого','Сколько первый проезжает за час. Если это погоня, первый догоняет.','км/ч'],
+ 'v_2':['Скорость второго','Сколько второй проезжает за час.','км/ч'],
+ 'v_сбл':['Скорость сближения','На сколько сокращается расстояние между объектами за час.','км/ч'],
+ 'v_уд':['Скорость удаления','На сколько растёт расстояние между объектами за час.','км/ч'],
+ 'v_отн':['Относительная скорость','На сколько меняется расстояние между объектами за час. Это скорость сближения или удаления.','км/ч']},
+mix:{
+ 'm':['Масса раствора','Всё вместе: вода и растворённое вещество.','г, кг'],
+ 'm_воды':['Масса воды','Только вода, без растворённого вещества.','г, кг'],
+ 'm_в':['Масса вещества','Сколько в растворе соли, сахара или другого вещества.','г, кг'],
+ 'p':['Концентрация','Какую часть массы раствора составляет вещество.','%'],
+ 'p_нов':['Новая концентрация','Концентрация после того, как раствор изменили.','%'],
+ 'x':['Неизвестная масса','Сколько граммов добавили или выпарили.','г'],
+ 'p_1':['Концентрация первого раствора','До смешивания.','%'],'m_1':['Масса первого раствора','До смешивания.','г'],
+ 'p_2':['Концентрация второго раствора','До смешивания.','%'],'m_2':['Масса второго раствора','До смешивания.','г']},
+work:{
+ 'A':['Вся работа','Объём работы. Если он неизвестен, его принимают за 1.','детали, м², часть работы'],
+ 'p':['Производительность','Сколько работы делают за единицу времени. Это «скорость» работы.','деталей в час, часть работы в час'],
+ 't':['Время работы','Сколько времени работают. В формулах совместной работы: время вместе.','ч'],
+ 'p_1':['Производительность первого','Сколько работы первый делает за час.','деталей в час, часть работы в час'],
+ 'p_2':['Производительность второго','Сколько работы второй делает за час.','деталей в час, часть работы в час'],
+ 'p_3':['Производительность третьего','Сколько работы третий делает за час.','деталей в час, часть работы в час'],
+ 't_1':['Время первого в одиночку','За сколько часов первый сделал бы всю работу сам.','ч'],
+ 't_2':['Время второго в одиночку','За сколько часов второй сделал бы всю работу сам.','ч']}};
+const SN=[...new Set(Object.values(SY).flatMap(Object.keys))];
+// \text{…} и команды пропускаем, буквы вместе с индексом помечаем номером из SN
+const mark=s=>s.replace(/\\text\{[^}]*\}|\\(?:[a-zA-Z]+|.)|[A-Za-z](?:_(?:\{(?:[^{}]|\{[^{}]*\})*\}|[A-Za-z0-9]))?/g,m=>{if(m[0]=='\\')return m;const n=SN.indexOf(m.replace(/\\text|[{}\s]/g,''));return n<0?m:`{\\htmlData{v=${n}}{${m}}}`});
 // ---- формулы
 const dec=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
-const tex=(s,b)=>{s=dec(s);if(!window.katex)return`<i>${s.replace(/\\[dt]?frac(\d|\{[^{}]*\})(\d|\{[^{}]*\})/g,'($1)/($2)').replace(/\\cdot/g,'·').replace(/\\Rightarrow/g,'⇒').replace(/\\text/g,'').replace(/\\[a-z]+|\\./g,' ').replace(/[{}]/g,'').replace(/</g,'&lt;')}</i>`;return katex.renderToString(s,{displayMode:!!b,throwOnError:false,strict:false})};
+const tex=(s,b)=>{s=dec(s);if(!window.katex)return`<i>${s.replace(/\\[dt]?frac(\d|\{[^{}]*\})(\d|\{[^{}]*\})/g,'($1)/($2)').replace(/\\cdot/g,'·').replace(/\\Rightarrow/g,'⇒').replace(/\\text/g,'').replace(/\\[a-z]+|\\./g,' ').replace(/[{}]/g,'').replace(/</g,'&lt;')}</i>`;return katex.renderToString(mark(s),{displayMode:!!b,throwOnError:false,strict:false,trust:c=>c.command=='\\htmlData'})};
 const tx=s=>s.replace(/\$\$([^$]+)\$\$/g,(_,m)=>tex(m,1)).replace(/\$([^$]+)\$/g,(_,m)=>tex(m));
 document.querySelectorAll('main p,main li,main .f,main td,main s,main .er span').forEach(e=>{if(e.innerHTML.includes('$'))e.innerHTML=tx(e.innerHTML)});
 const eq=(x,d=2)=>Math.abs(x*10**d-Math.round(x*10**d))<1e-6?'=':'\\approx ';
@@ -25,9 +63,18 @@ const player=(sl,bt,rs,names,draw,sec=7)=>{let on=false,last=0;const lab=()=>bt.
 
 // ================= 1. МАСШТАБ
 const MS=[10000,20000,25000,50000,100000,200000];$('mapc').innerHTML=rng('mz','Масштаб',0,5,1,3);
-let mode='sheet',Mv=50000,cm=40,A=[-1500,350],B=[1500,-350],drag=null; // координаты в метрах, y вверх
+let mode='sheet',Mv=50000,cm=40,A=[-1500,350],B=[1500,-350],C=[0,0],drag=null; // метры, y вверх; C — центр листа
+// ---- настоящая карта Актобе: плитки OpenStreetMap, растянутые точно под выбранный масштаб
+let world='aktobe',names=null,seen=false,failed=0,loaded=0,again=0;
+const O={lat:50.28,lon:57.185},CO=Math.cos(O.lat*Math.PI/180),RE=6378137,my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360)),geo=(lat,lon)=>[RE*CO*(lon-O.lon)*Math.PI/180,RE*CO*(my(lat)-my(O.lat))];
+const PL={st:['ж/д вокзал',50.28083,57.21417],ae:['аэропорт',50.24583,57.20667],sd:['стадион Кобланды батыра',50.29231,57.15968],mu:['музей Алии Молдагуловой',50.28842,57.15757],pk:['парк Первого Президента',50.28625,57.18619]};
+const RT=[['sd','st','Стадион → вокзал'],['st','ae','Вокзал → аэропорт'],['pk','st','Парк → вокзал'],['mu','ae','Музей → аэропорт']];
+const tiles=new Map(),tile=(z,x,y)=>{const u=z+'/'+x+'/'+y;let t=tiles.get(u);if(!t&&seen){t=new Image();t.referrerPolicy='strict-origin-when-cross-origin';t.onload=()=>{loaded++;if(!again)again=requestAnimationFrame(()=>{again=0;drawMap()})};t.onerror=()=>{if(++failed>3&&!loaded)$('mapnote').textContent='Карта Актобе не загрузилась. Проверьте интернет или переключитесь на учебный город.'};t.src='https://tile.openstreetmap.org/'+u+'.png';tiles.set(u,t)}return t};
+const drawTiles=(g,W,H,k,X0,Y0)=>{g.fillStyle='#f2efe9';g.fillRect(0,0,W,H);const z0=Math.log2(k*2*Math.PI*RE*CO/256),z=clamp(Math.ceil(z0-.3),3,18),n=2**z,s=256*2**(z0-z),tx0=(O.lon+180)/360*n,ty0=(1-my(O.lat)/Math.PI)/2*n;
+ for(let i=Math.floor(tx0-X0/s);X0+(i-tx0)*s<W;i++)for(let j=Math.floor(ty0-Y0/s);Y0+(j-ty0)*s<H;j++){const t=tile(z,i,j);if(t?.complete&&t.naturalWidth)g.drawImage(t,X0+(i-tx0)*s,Y0+(j-ty0)*s,s+.6,s+.6)}};
 const towns=[[0,0,1200,'Берёзовск'],[-6400,3300,520,'Ключи'],[5900,3600,600,'Лесное'],[7600,-3000,480,'Заречье'],[-7300,-3900,560,'Полянка'],[2900,-5200,380,'Мостки']];
-const drawMap=()=>{const c=$('map'),W=c.clientWidth,H=W<560?300:430,[g]=fit(c,H);cm=W<560?W/8:W/14;const k=cm*100/Mv,X=x=>W/2+x*k,Y=y=>H/2-y*k;
+const drawMap=()=>{const c=$('map'),W=c.clientWidth,H=W<560?300:430,[g]=fit(c,H);cm=W<560?W/8:W/14;const k=cm*100/Mv,X=x=>W/2+(x-C[0])*k,Y=y=>H/2-(y-C[1])*k;
+ if(world=='aktobe')drawTiles(g,W,H,k,X(0),Y(0));else{
  g.fillStyle='#eaf0db';g.fillRect(0,0,W,H);
  g.fillStyle='#bfd9a4';for(const[x,y,a,b]of[[-3600,1900,1700,1100],[4300,1300,1500,900],[-3900,-2300,1900,1000],[9300,1200,1700,1500],[-10200,300,1700,2100],[700,4200,2100,900],[6200,-5200,1600,900],[1700,-1750,520,330],[-1750,1150,430,300]]){g.beginPath();for(let i=0;i<=26;i++){const t=i/26*Math.PI*2,q=1+.16*Math.sin(t*3+x)+.09*Math.sin(t*5+y);g.lineTo(X(x+Math.cos(t)*a*q),Y(y+Math.sin(t)*b*q))}g.fill()}
  const riv=x=>-900+650*Math.sin(x/1900)+260*Math.sin(x/760);g.lineCap=g.lineJoin='round';
@@ -40,21 +87,29 @@ const drawMap=()=>{const c=$('map'),W=c.clientWidth,H=W<560?300:430,[g]=fit(c,H)
   if(200*k>22){for(let i=-6;i<6;i++)for(let j=-6;j<6;j++){const bx=x+i*200+100,by=y+j*200+100;if(Math.hypot(bx-x,by-y)>q*.86||Math.abs(by-riv(bx))<150)continue;for(let n=0;n<4;n++){const s=rnd(i*9+n,j*7+q);if(s<.16)continue;const a=34+s*34,b=30+rnd(j+n,i)*36,px=bx+(n%2?44:-44),py=by+(n>1?44:-44);g.fillStyle=s>.86?'#d98f6b':'#cfae8f';g.fillRect(X(px)-a*k/2,Y(py)-b*k/2,a*k,b*k)}}}}
  road([[-15000,-300],[-7000,-2900],[-1200,-200],[0,0],[1200,200],[5900,3500],[9000,4100],[15000,6500]],26);road([[-9500,7000],[-6400,3300],[-1100,300],[0,0],[1000,-600],[2900,-5200],[3300,-9000]],22);road([[2900,-5200],[7600,-3000],[13000,-2600]],18);
  poly([[-15000,2200],[-3000,900],[0,820],[3000,600],[15000,-900]],3,'#5d5668');poly([[-15000,2200],[-3000,900],[0,820],[3000,600],[15000,-900]],1.4,'#fff',[7,7]);
- for(const[x,y,q,n]of towns)say(g,n,X(x),Y(y)-Math.min(q*k*.5,60)-12,{h:1,s:q>900?17:14,w:600});
+ for(const[x,y,q,n]of towns)say(g,n,X(x),Y(y)-Math.min(q*k*.5,60)-12,{h:1,s:q>900?17:14,w:600})}
  // линейка
  const n=W<560?5:8;g.fillStyle='#fff';g.fillRect(8,H-38,n*cm+34,32);for(let i=0;i<=n*10;i++){const x=18+i*cm/10;g.fillStyle=INK;g.fillRect(x,H-38,1,i%10?i%5?5:8:12)}for(let i=0;i<=n;i++)say(g,i==n?i+' см':i,18+i*cm+(i==n?8:0),H-17,{s:13});
  const a=[X(A[0]),Y(A[1])],b=[X(B[0]),Y(B[1])];g.setLineDash([9,6]);g.strokeStyle=RD;g.lineWidth=3;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();g.setLineDash([]);
  for(const[p,l]of[[a,'А'],[b,'Б']]){g.fillStyle=RD;g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(p[0],p[1],15,0,7);g.fill();g.stroke();say(g,l,p[0],p[1]+1,{c:'#fff',w:600,s:16})}
  const l=Math.round(Math.hypot(a[0]-b[0],a[1]-b[1])/cm*10)/10,L=l*Mv,out=[a,b].some(p=>p[0]<0||p[0]>W||p[1]<0||p[1]>H);
  $('mzo').textContent='1 : '+f(Mv);$('mapl').textContent=f(l,1)+' см';$('mapL').textContent=L>=1e5?f(L/1e5)+' км':f(L/100)+' м';
- $('mapf').innerHTML=tx(`<p>$${T(l,1)}\\cdot ${T(Mv)}=${T(L)}$ см</p><p>1 см карты — это ${Mv>=1e5?f(Mv/1e5)+' км':f(Mv/100)+' м'} местности.</p>`)+(out?'<p>Точка вышла за край листа: при таком масштабе она не помещается.</p>':'')};
-const setM=()=>{const m=MS[$('mz').value];if(mode=='sheet'){const q=m/Mv;A=A.map(v=>v*q);B=B.map(v=>v*q)}Mv=m;drawMap()};$('mz').oninput=setM;
-seg('mapmode',v=>{mode=v;const q=Mv/50000;A=[-1500*(v=='sheet'?q:1),350*(v=='sheet'?q:1)];B=A.map(x=>-x);drawMap()});
-{const c=$('map'),at=e=>{const r=c.getBoundingClientRect(),k=cm*100/Mv;return[(e.clientX-r.left-r.width/2)/k,-(e.clientY-r.top-r.height/2)/k]},hit=e=>{const p=at(e),k=cm*100/Mv,d=q=>Math.hypot(p[0]-q[0],p[1]-q[1])*k,a=d(A),b=d(B);return Math.min(a,b)<34?(a<b?'a':'b'):null};
- c.addEventListener('touchstart',e=>{if(hit(e.touches[0]))e.preventDefault()},{passive:false});c.onpointerdown=e=>{drag=hit(e);if(drag)c.setPointerCapture(e.pointerId)};
- c.onpointermove=e=>{if(!drag){c.style.cursor=hit(e)?'grab':'default';return}let p=at(e);const k=cm*100/Mv;p=[clamp(p[0],-(c.clientWidth/2-16)/k,(c.clientWidth/2-16)/k),clamp(p[1],-(c.clientHeight/2-16)/k,(c.clientHeight/2-16)/k)];if(drag=='a')A=p;else B=p;drawMap()};c.onpointerup=c.onpointercancel=()=>drag=null;
- c.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){e.preventDefault();B=[B[0]+d[0]*Mv/1000,B[1]+d[1]*Mv/1000];drawMap()}}}
-redraw.push(drawMap);
+ $('mapf').innerHTML=tx(`<p>$${T(l,1)}\\cdot ${T(Mv)}=${T(L)}$ см</p><p>1 см карты — это ${Mv>=1e5?f(Mv/1e5)+' км':f(Mv/100)+' м'} местности.</p>`)+(world=='aktobe'?`<p>${names?`А — ${names[0]}, Б — ${names[1]}. `:''}По прямой пешком примерно ${hm(L/1e5/5)}.</p>`:'')+(out?'<p>Точка вышла за край листа: при таком масштабе она не помещается.</p>':'')};
+const zoom=(P,q)=>P.map((v,i)=>C[i]+(v-C[i])*q),setM=()=>{const m=MS[$('mz').value];if(mode=='sheet'){const q=m/Mv;A=zoom(A,q);B=zoom(B,q);names=null}Mv=m;drawMap()};$('mz').oninput=setM;
+const setMode=v=>{mode=v;for(const b of $('mapmode').children)b.setAttribute('aria-pressed',b.dataset.v==v)};
+seg('mapmode',v=>{mode=v;drawMap()});
+// маршрут: точки встают на места, лист центрируется, масштаб — самый крупный, при котором всё помещается
+const route=i=>{const[a,b]=RT[i].slice(0,2).map(k=>PL[k]);A=geo(a[1],a[2]);B=geo(b[1],b[2]);names=[a[0],b[0]];C=[(A[0]+B[0])/2,(A[1]+B[1])/2];setMode('ground');const W=$('map').clientWidth||350,H=W<560?300:430,q=W<560?W/8:W/14,dx=Math.abs(A[0]-B[0])*100*q,dy=Math.abs(A[1]-B[1])*100*q;let n=MS.findIndex(m=>dx/m<W-60&&dy/m<H-110);if(n<0)n=5;$('mz').value=n;Mv=MS[n];drawMap()};
+$('maproute').innerHTML=RT.map((r,i)=>`<button type="button" data-i="${i}">${r[2]}</button>`).join('');$('maproute').onclick=e=>{const b=e.target.closest('button');if(b)route(+b.dataset.i)};
+const setWorld=v=>{world=v;names=null;C=[0,0];const ak=v=='aktobe';$('maproute').hidden=$('mapatt').hidden=!ak;$('mapnote').textContent=ak?'Настоящая карта Актобе. Сантиметр на экране условный, он показан линейкой. Расстояние считается по прямой: по дорогам выйдет больше.':'Местность вымышленная. Сантиметр на экране условный, он показан линейкой внизу карты.';setMode('sheet');const q=Mv/50000;A=[-1500*q,350*q];B=[1500*q,-350*q];if(ak)route(0);else drawMap()};
+seg('mapworld',setWorld);
+{const c=$('map'),at=e=>{const r=c.getBoundingClientRect(),k=cm*100/Mv;return[C[0]+(e.clientX-r.left-r.width/2)/k,C[1]-(e.clientY-r.top-r.height/2)/k]},hit=e=>{const p=at(e),k=cm*100/Mv,d=q=>Math.hypot(p[0]-q[0],p[1]-q[1])*k,a=d(A),b=d(B);return Math.min(a,b)<34?(a<b?'a':'b'):null};
+ c.addEventListener('touchstart',e=>{if(hit(e.touches[0]))e.preventDefault()},{passive:false});c.onpointerdown=e=>{drag=hit(e)||(e.pointerType=='mouse'?[e.clientX,e.clientY]:null);if(drag)c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!drag){c.style.cursor=hit(e)?'grab':'default';return}const k=cm*100/Mv;if(Array.isArray(drag)){const d=[(drag[0]-e.clientX)/k,(e.clientY-drag[1])/k];drag=[e.clientX,e.clientY];C=[C[0]+d[0],C[1]+d[1]];if(mode=='sheet'){A=[A[0]+d[0],A[1]+d[1]];B=[B[0]+d[0],B[1]+d[1]]}drawMap();return}const p=at(e).map((v,i)=>{const h=((i?c.clientHeight:c.clientWidth)/2-16)/k;return clamp(v,C[i]-h,C[i]+h)});names=null;if(drag=='a')A=p;else B=p;drawMap()};c.onpointerup=c.onpointercancel=()=>drag=null;
+ c.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){e.preventDefault();names=null;B=[B[0]+d[0]*Mv/1000,B[1]+d[1]*Mv/1000];drawMap()}}}
+redraw.push(drawMap);setWorld('aktobe');
+// плитки запрашиваем, только когда карта рядом с экраном: сервер OpenStreetMap общий
+const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){seen=true;io.disconnect();drawMap()}},{rootMargin:'500px'});io.observe($('map'));
 // калькулятор масштаба
 let sm='L';const sv={l:'6',lu:'1',L:'3',Lu:'100000',M:'50000'};
 const calcS=()=>{for(const k in sv)if($('s_'+k))sv[k]=$('s_'+k).value;const l=pos(sv.l)*sv.lu,L=pos(sv.L)*sv.Lu,M=pos(sv.M),un={1:'см',.1:'мм',100:'м',100000:'км'};let h;const bad='<p>Введите положительные числа.</p>';
@@ -233,6 +288,43 @@ $('tfin').onclick=async()=>{
  const bad=[];(d.rows||[]).forEach((r,i)=>{const el=$('q'+i),q=Q[i];el.classList.add(r.ok?'ok':'no');if(!r.ok)bad.push(i);el.querySelector('.fb').innerHTML=`<b>${r.ok?'Верно':ans[i]==null?'Нет ответа':'Ошибка'}</b><p>${r.ok?'':`Правильный ответ: ${q.k=='num'?f(r.right,4)+' '+q.u:tx(q.o[r.right])}. `}${tx(r.s)}</p>`});
  const p=d.score/d.max;B.hidden=true;$('res').innerHTML=`<div class="score">${d.score} из ${d.max}</div><p style="margin:10px 0 16px">${p==1?'Без единой ошибки.':p>=.8?'Отличный результат, осталось разобрать пару мест.':p>=.5?'Основа есть. Вернитесь к главам, где полоска короче.':'Пройдите главы ещё раз и поэкспериментируйте с моделями, потом повторите тест.'}</p>${CH.map(([id,n],j)=>`<div class="rb ${cls[j]}"><a href="#${id}">${n}</a><i><u style="width:${d.by[j]/4*100}%"></u></i><span>${d.by[j]} / 4</span></div>`).join('')}${bad.length?`<p style="margin-top:16px">Разобрать ошибки: ${bad.map(i=>`<a href="#q${i}" style="padding:8px 4px;display:inline-block">вопрос ${i+1}</a>`).join(' ')}</p>`:d.rows?'':'<p style="margin-top:16px">Разбор ошибок покажет учитель.</p>'}`;$('test').scrollIntoView()};
 $('tre').onclick=()=>{ask++;sent='';$('tfin').textContent='Завершить тест';$('tfin').disabled=!Store.online;start();$('test').scrollIntoView()};start();
+
+// ================= ОКОШКО С ОБОЗНАЧЕНИЕМ
+{const pop=$('sym'),cap=n=>{const[b,i]=n.split('_');return`$${b}${i?`_{\\text{${i}}}`:''}$`};let from=null;
+ const chap=e=>CH.map(c=>c[0]).find(c=>e.closest('.ch-'+c));
+ const hide=()=>{pop.hidden=true;from?.classList.remove('cur');from=null};
+ const show=(e,c,n)=>{const d=SY[c][n];hide();from=e;e.classList.add('cur');pop.className='ch-'+c;
+  pop.innerHTML=`<button type="button" aria-label="Закрыть">×</button><div class="sy">${tx(cap(n))}</div><b>${d[0]}</b><p>${d[1]}</p><small>Единицы: ${d[2]}</small>`;pop.hidden=false;
+  const r=e.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,W=document.documentElement.clientWidth,x=clamp(r.left+r.width/2-w/2,10,W-w-10),up=r.bottom+h+16>innerHeight&&r.top-h-12>60;
+  pop.style.left=x+scrollX+'px';pop.style.top=(up?r.top-h-10:r.bottom+10)+scrollY+'px'};
+ document.addEventListener('click',e=>{if(pop.contains(e.target)){if(e.target.closest('button'))hide();return}
+  const s=e.target.closest('[data-v]:not(.seg *),[data-sym]');if(!s||s.closest('label')){hide();return}
+  const c=chap(s),n=s.dataset.sym||SN[s.dataset.v];if(s==from||!c||!SY[c][n]){hide();return}show(s,c,n)});
+ addEventListener('keydown',e=>{if(e.key=='Escape')hide()});addEventListener('resize',hide);
+ for(const[c]of CH){const box=$(c).querySelectorAll('.st')[2].lastElementChild,d=document.createElement('div');d.className='leg';d.innerHTML=`<p><b>Обозначения.</b> Нажмите на любую цветную букву здесь или в формуле, и откроется подсказка.</p><div>${Object.keys(SY[c]).map(n=>`<button type="button" data-sym="${n}" aria-label="${SY[c][n][0]}">${tx(cap(n))}</button>`).join('')}</div>`;box.append(d)}}
+
+// ================= ЖИВЫЕ ВСТАВКИ МЕЖДУ РАЗДЕЛАМИ
+{const leg=(d,c)=>`<g class="th" style="animation-delay:${d}s"><path d="M38 58V74" stroke="${c}" stroke-width="8"/><g class="sn" style="animation-delay:${d}s"><path d="M38 74V91" stroke="${c}" stroke-width="7"/><path d="M37 92h9" stroke="#14183a" stroke-width="6"/></g></g>`;
+ const arm=(d,c,held)=>`<g class="${held?'hold':'ua'}" style="animation-delay:${d}s"><path d="M39 35V47" stroke="${c}" stroke-width="7"/><path d="M39 47H52" stroke="#e9b48f" stroke-width="6"/>${held||''}</g>`;
+ const man=(c,held='')=>`<svg class="man" viewBox="0 0 80 100" aria-hidden="true"><g class="bob" fill="none" stroke-linecap="round" stroke-linejoin="round">${arm(-.32,c)}${leg(-.32,'#3a4070')}<path d="M40 33 38 57" stroke="${c}" stroke-width="13"/>${leg(0,'#555b8d')}<circle cx="43" cy="17" r="10" fill="#f3c6a5"/><path d="M33 16q1-12 12-10 7 1 8 8-9 1-13-2-1 5-7 4z" fill="#4a2c1d"/><circle cx="48" cy="17" r="1.6" fill="#14183a"/><path d="M46 22q3 1 5-1" stroke="#14183a" stroke-width="1.6"/>${arm(0,c,held)}</g></svg>`;
+ const cup=`<path d="M52 34h14l-2 16H54z" fill="#fff" stroke="#14183a" stroke-width="2"/><path d="M53.6 41h10.8l-1 8h-8.8z" fill="#2ba5b0"/>`;
+ const RN={scale:()=>`<div class="run r">${man('#2440d8')}<b>1 : 1</b></div><div class="run r small">${man('#2440d8')}<b>1 : 2</b></div>`,
+  move:()=>`<div class="run r">${man('#2440d8')}</div><div class="run l">${man('#d93a16')}</div>`,
+  mix:()=>`<div class="run r">${man('#08707c',cup)}<i class="drop"></i><i class="drop" style="animation-delay:.5s"></i></div>`,
+  work:()=>`<div class="run r duo">${man('#d93a16')}${man('#2440d8')}<i class="plank"></i></div>`};
+ const TALK={scale:'Карта Актобе в масштабе 1 : 1 была бы размером с сам Актобе. Складывать её пришлось бы всем городом!',
+  move:'Двое идут навстречу, каждый 5 км/ч. А сближаются они со скоростью 10 км/ч, хотя никто не бежит!',
+  mix:'Пересолили суп? Воду долить можно, а соль обратно не вынуть. Вот вам и сохранение массы!',
+  work:'Один выкопает яму за 2 часа. Значит, 120 человек управятся за минуту? Нет, они в яму не влезут! Формула верна, пока никто никому не мешает.'};
+ const face=c=>`<svg viewBox="0 0 100 150" aria-hidden="true"><path d="M8 150q0-48 42-48t42 48z" fill="${c}"/><path d="M42 88h16v18q-8 7-16 0z" fill="#e3ab86"/><circle cx="50" cy="66" r="27" fill="#f3c6a5"/><path d="M22 66q-3-35 29-35 29 0 27 32-10-3-15-13-16 12-41 16z" fill="#4a2c1d"/><g class="eye" fill="#14183a"><circle cx="41" cy="67" r="3.4"/><circle cx="61" cy="67" r="3.4"/></g><path d="M42 79q9 8 18 0" fill="none" stroke="#14183a" stroke-width="3" stroke-linecap="round"/><g class="wave"><path d="M88 142 92 108" stroke="${c}" stroke-width="13" stroke-linecap="round"/><circle cx="92" cy="98" r="9" fill="#f3c6a5"/></g></svg>`;
+ const COL={scale:'#d93a16',move:'#2440d8',mix:'#d93a16',work:'#08707c'};
+ const seenRun=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)),{threshold:.6});
+ const seenDoor=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seenDoor.unobserve(e.target);still?e.target.classList.add('was'):setTimeout(()=>e.target.open(),350)}}),{threshold:.85,rootMargin:'-60px 0px 0px'});
+ for(const[c]of CH){const st=$(c).querySelectorAll('.st'),l=document.createElement('div');l.className='lane '+c;l.setAttribute('aria-hidden','true');l.innerHTML=RN[c]();st[4].before(l);if(!still)seenRun.observe(l);else l.remove();
+  const d=document.createElement('div');d.className='door';d.innerHTML=`<button type="button" aria-label="Дверь: послушать ещё раз" aria-expanded="false"><span class="room">${face(COL[c])}</span><span class="leaf"><i></i></span></button><p role="status"></p>`;st[6].before(d);
+  const b=d.firstChild,p=d.lastChild;let tm;const shut=()=>{clearTimeout(tm);d.classList.remove('open');b.setAttribute('aria-expanded','false')};
+  d.open=()=>{d.classList.add('was','open');b.setAttribute('aria-expanded','true');p.textContent=TALK[c];clearTimeout(tm);tm=setTimeout(shut,3000+TALK[c].length*65)};
+  b.onclick=()=>{if(!d.classList.contains('was'))return;d.classList.contains('open')?shut():d.open()};seenDoor.observe(d)}}
 
 // ================= НАВИГАЦИЯ
 $('links').innerHTML=CH.map(([c,n],i)=>`<a class="${cls[i]}" href="#${c}">${n} <small id="n_${c}"></small></a>`).join('')+'<a href="#formulas">Формулы</a><a href="#test">Тест</a>';prog();
