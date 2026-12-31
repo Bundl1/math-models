@@ -17,7 +17,9 @@ const sing = () => { p.seekTo(0, true); p.unMute(); p.setVolume(60); p.playVideo
 const shut = () => { open = false; clearTimeout(timer); box.classList.remove('on'); box.inert = true; document.documentElement.style.overflow = ''; if (p?.ok) p.pauseVideo(); $('mic').focus({ preventScroll: true }); };
 const show = () => { open = true; $('rickno').hidden = true; box.inert = false; box.classList.add('on'); document.documentElement.style.overflow = 'hidden'; $('rickx').focus(); load(); if (p?.bad) fail(); else if (p?.ok) sing(); };
 const mic = $('mic'), say = $('micm'), M = say.dataset.m.split('|'); let n = 0, idle = 0;
+// вибрация нарастает с каждым нажатием; на iPhone браузер её не поддерживает
+const BZ = [30, [40, 50, 40], [60, 50, 60, 50, 60], [90, 40, 90, 40, 160], [120, 60, 120, 60, 120, 60, 400]];
 const level = k => { n = k; mic.style.setProperty('--n', n); say.classList.remove('on'); void say.offsetWidth; if (M[n - 1]) { say.textContent = M[n - 1]; say.classList.add('on'); } };
-mic.onclick = () => { load(); clearTimeout(idle); level(n + 1); mic.classList.remove('hit'); void mic.offsetWidth; mic.classList.add('hit'); if (n >= 5) { show(); level(0); } else idle = setTimeout(() => level(0), 15000); };
+mic.onclick = () => { load(); clearTimeout(idle); level(n + 1); navigator.vibrate?.(BZ[n - 1]); mic.classList.remove('hit'); void mic.offsetWidth; mic.classList.add('hit'); if (n >= 5) { show(); level(0); } else idle = setTimeout(() => level(0), 15000); };
 $('rickx').onclick = shut; document.addEventListener('keydown', e => { if (e.key == 'Escape' && open) shut(); });
 }
