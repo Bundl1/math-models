@@ -61,7 +61,21 @@ window.Store = (() => {
   addEventListener('online', flush); setInterval(flush, 20000);
   setTimeout(() => { show(); flush(); }, 0);
 
+  // Итоговый тест проверяет таблица: сайт отправляет ответы и получает только результат.
+  const test = async (id, answers) => {
+    const c = new AbortController(), timer = setTimeout(() => c.abort(), 45000);
+    let j;
+    try {
+      const r = await fetch(url, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'test', id, code: get('code', ''), name: who.name, cls: who.cls, answers }) });
+      j = await r.json();
+    } catch { throw new Error('Нет связи с таблицей.'); } finally { clearTimeout(timer); }
+    if (!j.ok) throw new Error(j.error === 'code' ? 'Неверный код класса: нажмите на своё имя вверху и исправьте его.' : 'Таблица не смогла проверить тест.');
+    set('log:' + key(), [...get('log:' + key(), []), { at: new Date().toISOString(), task: 'Итог теста', answer: j.score + ' из ' + j.max, ok: j.score / j.max >= .5 }].slice(-1500));
+    return j;
+  };
+
   return {
+    online: !!url, uid, test,
     solved: () => who ? get('solved:' + key(), {}) : {},
     saveSolved: s => { if (who) set('solved:' + key(), s); },
     progress: t => { label = t; show(); },
