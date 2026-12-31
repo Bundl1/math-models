@@ -144,7 +144,7 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 <div class="lab"><h4>Меняйте масштаб и двигайте точки А и Б</h4><p>Сначала закрепите точки на листе и подвигайте ползунок: сантиметры те же, а километры растут. Потом закрепите на местности: километры те же, а сантиметры меняются.</p><div class="seg" id="mapworld"><button data-v="aktobe" aria-pressed="true">Актобе</button><button data-v="town" aria-pressed="false">Учебный город</button></div><div class="seg" id="maproute" aria-label="Готовые маршруты"></div><div class="seg" id="mapmode"><button data-v="sheet" aria-pressed="true">Точки закреплены на листе</button><button data-v="ground" aria-pressed="false">Точки закреплены на местности</button></div>
 <div class="two"><div style="position:relative"><canvas id="map" tabindex="0" aria-label="Карта с точками А и Б. Стрелки двигают точку Б"></canvas><a id="mapatt" href="https://www.openstreetmap.org/copyright" style="position:absolute;right:0;top:0;background:#ffffffe0;font-size:13px;padding:3px 8px;border-radius:0 12px 0 8px">© участники OpenStreetMap</a></div><div class="ctl"><div id="mapc"></div><div class="nums"><div><b id="mapl"></b>на карте</div><div><b id="mapL"></b>на местности</div></div><div class="out" id="mapf" aria-live="polite"></div></div></div><p id="mapnote" style="font-size:15px;margin:10px 0 0"></p></div>
 <div class="two"><div class="lab"><h4>Калькулятор масштаба</h4><div class="seg" id="scmode"><button data-v="L" aria-pressed="true">Найти реальное расстояние</button><button data-v="l" aria-pressed="false">Найти длину на карте</button><button data-v="M" aria-pressed="false">Найти масштаб</button></div><div class="row" id="scin"></div><div class="out" id="scout" aria-live="polite"></div></div>
-<div class="lab"><h4>Квартира в масштабе 1 : 100</h4><p>Нажмите на комнату или на мебель. Сцену можно повернуть пальцем вбок.</p><div class="seg" id="planmode" hidden><button type="button" data-v="0" aria-pressed="true">План сверху</button><button type="button" data-v="1" aria-pressed="false">3D</button></div><div class="s3" id="flat3" role="img" aria-label="3D-модель квартиры с мебелью"></div><div class="seg" id="rooms3" hidden></div><svg id="plan" viewBox="0 0 300 230" style="width:100%;max-height:260px;display:block" role="group" aria-label="План квартиры"></svg><div class="out" id="planout" aria-live="polite"></div></div></div></section>
+<div class="lab"><h4>Квартира в масштабе 1 : 100</h4><p>Нажмите на комнату. Сцену можно повернуть пальцем вбок.</p><div class="seg" id="planmode" hidden><button type="button" data-v="0" aria-pressed="true">План сверху</button><button type="button" data-v="1" aria-pressed="false">3D</button></div><div class="s3" id="flat3" role="img" aria-label="3D-модель квартиры с мебелью"></div><div class="seg" id="rooms3" hidden></div><svg id="plan" viewBox="0 0 300 230" style="width:100%;max-height:260px;display:block" role="group" aria-label="План квартиры"></svg><div class="out" id="planout" aria-live="polite"></div></div></div></section>
 <section class="st"><h3>Разбор примеров</h3><div>
 <div class="ex"><p><b>Пример 1.</b> На карте 1 : 50 000 между вокзалом и музеем 6 см. Сколько идти?</p><ol><li>Умножаем: $L=6\cdot 50\,000=300\,000$ см.</li><li>Переводим: $300\,000:100\,000=3$ км.</li><li>Проверяем здравым смыслом: 1 см это 0,5 км, шесть таких кусков дают 3 км. Пешком около 40 минут.</li></ol></div>
 <div class="ex"><p><b>Пример 2.</b> Длина тропы 4,5 км. Какой она будет на карте 1 : 25 000?</p><ol><li>Переводим в сантиметры: $4{,}5\text{ км}=450\,000$ см.</li><li>Делим: $l=450\,000:25\,000=18$ см.</li></ol></div>
@@ -243,12 +243,12 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 @media(prefers-reduced-motion:reduce){#rick.on #rickb,#mic.hit,#micm.on{animation:none}}
 </style>
 <div id="rick" role="dialog" aria-modal="true" aria-label="Микрофон" inert><p>Never gonna…</p><div id="rickb"><div id="rickv"></div></div><p id="rickno" hidden>Видео не загрузилось. Сегодня вам повезло.</p><button class="b" id="rickx" type="button">Ладно, вернёмся к математике</button></div>
-<script src="config.js?v=18"></script>
-<script src="store.js?v=18"></script>
-<script src="app.js?v=18"></script>
-<script src="visuals.js?v=18"></script>
-<script src="scenes.js?v=18"></script>
-<script src="models.js?v=18"></script>
-<script src="explain.js?v=18"></script>
-<script src="rick.js?v=18"></script>
+<script src="config.js?v=19"></script>
+<script src="store.js?v=19"></script>
+<script src="app.js?v=19"></script>
+<script src="visuals.js?v=19"></script>
+<script src="scenes.js?v=19"></script>
+<script src="models.js?v=19"></script>
+<script src="explain.js?v=19"></script>
+<script src="rick.js?v=19"></script>
 </body></html>

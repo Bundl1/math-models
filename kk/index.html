@@ -144,7 +144,7 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 <div class="lab"><h4>Масштабты өзгертіп, А және Б нүктелерін жылжытыңыз</h4><p>Алдымен нүктелерді параққа бекітіп, жүгірткіні жылжытыңыз: сантиметр сол күйі, ал километр өседі. Содан кейін жер бетіне бекітіңіз: километр сол күйі, ал сантиметр өзгереді.</p><div class="seg" id="mapworld"><button data-v="aktobe" aria-pressed="true">Ақтөбе</button><button data-v="town" aria-pressed="false">Оқу қаласы</button></div><div class="seg" id="maproute" aria-label="Дайын маршруттар"></div><div class="seg" id="mapmode"><button data-v="sheet" aria-pressed="true">Нүктелер параққа бекітілген</button><button data-v="ground" aria-pressed="false">Нүктелер жер бетіне бекітілген</button></div>
 <div class="two"><div style="position:relative"><canvas id="map" tabindex="0" aria-label="А және Б нүктелері бар карта. Бағыттауыштар Б нүктесін жылжытады"></canvas><a id="mapatt" href="https://www.openstreetmap.org/copyright" style="position:absolute;right:0;top:0;background:#ffffffe0;font-size:13px;padding:3px 8px;border-radius:0 12px 0 8px">© OpenStreetMap қатысушылары</a></div><div class="ctl"><div id="mapc"></div><div class="nums"><div><b id="mapl"></b>картада</div><div><b id="mapL"></b>жер бетінде</div></div><div class="out" id="mapf" aria-live="polite"></div></div></div><p id="mapnote" style="font-size:15px;margin:10px 0 0"></p></div>
 <div class="two"><div class="lab"><h4>Масштаб калькуляторы</h4><div class="seg" id="scmode"><button data-v="L" aria-pressed="true">Нақты қашықтықты табу</button><button data-v="l" aria-pressed="false">Картадағы ұзындықты табу</button><button data-v="M" aria-pressed="false">Масштабты табу</button></div><div class="row" id="scin"></div><div class="out" id="scout" aria-live="polite"></div></div>
-<div class="lab"><h4>1 : 100 масштабтағы пәтер</h4><p>Бөлмені немесе жиһазды басыңыз. Көріністі саусақпен бүйірге бұруға болады.</p><div class="seg" id="planmode" hidden><button type="button" data-v="0" aria-pressed="true">Үстінен қарағандағы план</button><button type="button" data-v="1" aria-pressed="false">3D</button></div><div class="s3" id="flat3" role="img" aria-label="Жиһазы бар пәтердің 3D моделі"></div><div class="seg" id="rooms3" hidden></div><svg id="plan" viewBox="0 0 300 230" style="width:100%;max-height:260px;display:block" role="group" aria-label="Пәтер планы"></svg><div class="out" id="planout" aria-live="polite"></div></div></div></section>
+<div class="lab"><h4>1 : 100 масштабтағы пәтер</h4><p>Бөлмені басыңыз. Көріністі саусақпен бүйірге бұруға болады.</p><div class="seg" id="planmode" hidden><button type="button" data-v="0" aria-pressed="true">Үстінен қарағандағы план</button><button type="button" data-v="1" aria-pressed="false">3D</button></div><div class="s3" id="flat3" role="img" aria-label="Жиһазы бар пәтердің 3D моделі"></div><div class="seg" id="rooms3" hidden></div><svg id="plan" viewBox="0 0 300 230" style="width:100%;max-height:260px;display:block" role="group" aria-label="Пәтер планы"></svg><div class="out" id="planout" aria-live="polite"></div></div></div></section>
 <section class="st"><h3>Мысалдарды талдау</h3><div>
 <div class="ex"><p><b>1-мысал.</b> 1 : 50 000 масштабты картада вокзал мен музейдің арасы 6 см. Қанша жүру керек?</p><ol><li>Көбейтеміз: $L=6\cdot 50\,000=300\,000$ см.</li><li>Айналдырамыз: $300\,000:100\,000=3$ км.</li><li>Ойша тексереміз: 1 см — 0,5 км, осындай алты бөлік 3 км береді. Жаяу шамамен 40 минут.</li></ol></div>
 <div class="ex"><p><b>2-мысал.</b> Соқпақтың ұзындығы 4,5 км. 1 : 25 000 масштабты картада ол қандай болады?</p><ol><li>Сантиметрге айналдырамыз: $4{,}5\text{ км}=450\,000$ см.</li><li>Бөлеміз: $l=450\,000:25\,000=18$ см.</li></ol></div>
@@ -243,12 +243,12 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 @media(prefers-reduced-motion:reduce){#rick.on #rickb,#mic.hit,#micm.on{animation:none}}
 </style>
 <div id="rick" role="dialog" aria-modal="true" aria-label="Микрофон" inert><p>Never gonna…</p><div id="rickb"><div id="rickv"></div></div><p id="rickno" hidden>Видео жүктелмеді. Бүгін жолыңыз болды.</p><button class="b" id="rickx" type="button">Жарайды, математикаға оралайық</button></div>
-<script src="../config.js?v=18"></script>
-<script src="store.js?v=18"></script>
-<script src="app.js?v=18"></script>
-<script src="visuals.js?v=18"></script>
-<script src="scenes.js?v=18"></script>
-<script src="../models.js?v=18"></script>
-<script src="explain.js?v=18"></script>
-<script src="../rick.js?v=18"></script>
+<script src="../config.js?v=19"></script>
+<script src="store.js?v=19"></script>
+<script src="app.js?v=19"></script>
+<script src="visuals.js?v=19"></script>
+<script src="scenes.js?v=19"></script>
+<script src="../models.js?v=19"></script>
+<script src="explain.js?v=19"></script>
+<script src="../rick.js?v=19"></script>
 </body></html>
