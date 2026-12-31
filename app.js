@@ -340,3 +340,11 @@ const spy=()=>{const m=document.documentElement;$('bar').style.transform=`scaleX
 addEventListener('scroll',spy,{passive:true});spy();
 let lw=0;const all=()=>{if(innerWidth==lw)return;lw=innerWidth;redraw.forEach(d=>d())},ro=new ResizeObserver(all);ro.observe(document.body);all();document.fonts?.ready.then(()=>{lw=0;all()});
 }
+// ---- вибрация ползунков: щелчок на каждой двадцатой части шкалы (или на каждом шаге, если шаги крупнее), на краях сильнее
+{
+const seen=new WeakMap();let last=0;
+const cell=e=>{const a=+e.min||0,b=e.max===''?100:+e.max,s=Math.max((b-a)/20,+e.step||1);return[Math.round((+e.value-a)/s),+e.value<=a||+e.value>=b]};
+addEventListener('pointerdown',e=>{const r=e.target;if(r.matches?.('input[type=range]'))seen.set(r,cell(r)[0])},true);
+addEventListener('input',e=>{const r=e.target;if(!e.isTrusted||!navigator.vibrate||!r.matches?.('input[type=range]'))return;
+ const[c,edge]=cell(r),t=performance.now();if(seen.get(r)===c||(!edge&&t-last<45))return;seen.set(r,c);last=t;navigator.vibrate(edge?35:12)},true);
+}
