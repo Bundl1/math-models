@@ -232,14 +232,21 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 <div class="ch-move"><h3>Қозғалыс</h3><p>Жол: $S=v\cdot t$</p><p>Бір-біріне қарай және алшақтағанда: $v_{\text{сал}}=v_1+v_2$</p><p>Бір бағытта: $v_{\text{сал}}=v_1-v_2$, мұнда $v_1>v_2$</p><p>Кездескенге дейінгі уақыт: $t=\dfrac{S}{v_{\text{сал}}}$</p></div>
 <div class="ch-mix"><h3>Ерітінділер</h3><p>Концентрация: $p=\dfrac{m_{\text{з}}}{m}\cdot100\%$</p><p>Заттың массасы: $m_{\text{з}}=\dfrac{p}{100}\cdot m$</p><p>Су құйылса не буланса: $m_{\text{з}}$ өзгермейді</p><p>Қоспа: $p=\dfrac{p_1m_1+p_2m_2}{m_1+m_2}$</p></div>
 <div class="ch-work"><h3>Жұмыс</h3><p>Көлемі: $A=p\cdot t$</p><p>Бірге: $t=\dfrac{A}{p_1+p_2}$</p><p>Әрқайсысының уақыты арқылы: $\dfrac1t=\dfrac1{t_1}+\dfrac1{t_2}$</p><p>Уақыттары әртүрлі болса: $p_1\cdot(\text{біріншінің уақыты})+p_2\cdot(\text{екіншінің уақыты})=A$</p></div></div><a class="b" href="#test" style="display:inline-flex;align-items:center;text-decoration:none">Қорытынды тестке →</a></div></section>
-<section id="test"><div class="w"><h2>Қорытынды тест</h2><p>Барлық тақырып бойынша 12 сұрақ, ең көбі 16 ұпай. Өткізіп алған сұрақ қате деп есептеледі.</p><p id="tnote" style="font-weight:600"></p><div id="res" aria-live="polite"></div><div id="qs"></div><div class="row"><button class="b" id="tfin">Тестті аяқтау</button><button class="b o" id="tre">Қайта бастау</button></div></div></section>
+<section id="test"><div class="w"><h2>Қорытынды тест</h2><p>Барлық тақырып бойынша 12 сұрақ, ең көбі 16 ұпай. Өткізіп алған сұрақ қате деп есептеледі.</p><p id="tnote" style="font-weight:600"></p><div id="res" aria-live="polite"></div><div id="qs"></div><div class="row"><button class="b" id="tfin">Тестті аяқтау</button><button class="b o" id="tre">Қайта бастау</button><button class="b o" id="cheat" type="button">Тест жауаптары</button></div></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script src="../config.js?v=10"></script>
-<script src="store.js?v=10"></script>
-<script src="app.js?v=10"></script>
-<script src="visuals.js?v=10"></script>
-<script src="scenes.js?v=10"></script>
-<script src="../models.js?v=10"></script>
-<script src="explain.js?v=10"></script>
+<style>
+#rick{position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:16px;padding:16px;background:#14183aee;color:#fff;text-align:center;opacity:0;pointer-events:none}#rick.on{opacity:1;pointer-events:auto}
+#rickb{width:min(92vw,800px,120vh);aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}#rickb iframe{display:block;width:100%;height:100%;border:0}#rick p{margin:0;max-width:34ch;font:800 22px/1.3 Onest,sans-serif;color:#fff}#rick p[hidden]{display:none}#rick.on #rickb{animation:exi .35s cubic-bezier(.2,1.3,.5,1)}
+@media(prefers-reduced-motion:reduce){#rick.on #rickb{animation:none}}
+</style>
+<div id="rick" role="dialog" aria-modal="true" aria-label="Тест жауаптары" inert><p>Барлық сұрақтың жауабы: формулаларды үйреніңіз!</p><div id="rickb"><div id="rickv"></div></div><p id="rickno" hidden>Видео жүктелмеді. Бүгін жолыңыз болды.</p><button class="b" id="rickx" type="button">Жарайды, өзім шешемін</button></div>
+<script src="../config.js?v=11"></script>
+<script src="store.js?v=11"></script>
+<script src="app.js?v=11"></script>
+<script src="visuals.js?v=11"></script>
+<script src="scenes.js?v=11"></script>
+<script src="../models.js?v=11"></script>
+<script src="explain.js?v=11"></script>
+<script src="../rick.js?v=11"></script>
 </body></html>

@@ -1,0 +1,20 @@
+// Приманка «Ответы к тесту». Плеер YouTube готовится заранее: без звука запускается, набирает буфер и встаёт на начало.
+{
+const $ = i => document.getElementById(i), box = $('rick'), ID = 'dQw4w9WgXcQ'; let p = null, open = false, asked = false, timer = 0;
+const load = () => {
+  if (asked) return; asked = true;
+  window.onYouTubeIframeAPIReady = () => { p = new YT.Player('rickv', { host: 'https://www.youtube-nocookie.com', videoId: ID, width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, origin: location.origin }, events: {
+    onReady: e => { p.ok = true; if (open) sing(); else { e.target.mute(); e.target.playVideo(); } },
+    onStateChange: e => { if (e.data == 1 && !open) { p.pauseVideo(); p.seekTo(0, true); } if (e.data == 0 && open) shut(); },
+    onError: () => { p.bad = true; if (open) fail(); } } }); };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { asked = false; if (open) fail(); }; document.head.append(s);
+};
+const fail = () => { $('rickno').hidden = false; };
+const sing = () => { p.seekTo(0, true); p.unMute(); p.setVolume(60); p.playVideo();
+  // если браузер не разрешил звук без нажатия, играем тихо: звук включается в самом плеере
+  timer = setTimeout(() => { if (open && ![1, 3].includes(p.getPlayerState())) { p.mute(); p.playVideo(); } }, 1800); };
+const shut = () => { open = false; clearTimeout(timer); box.classList.remove('on'); box.inert = true; document.documentElement.style.overflow = ''; if (p?.ok) p.pauseVideo(); $('cheat').focus({ preventScroll: true }); };
+$('cheat').onclick = () => { open = true; $('rickno').hidden = true; box.inert = false; box.classList.add('on'); document.documentElement.style.overflow = 'hidden'; $('rickx').focus(); load(); if (p?.bad) fail(); else if (p?.ok) sing(); };
+$('rickx').onclick = shut; document.addEventListener('keydown', e => { if (e.key == 'Escape' && open) shut(); });
+const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '1200px 0px' }); io.observe($('cheat'));
+}

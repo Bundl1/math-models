@@ -58,5 +58,5 @@ if __name__ == '__main__':
         sys.exit(1)
     for k in [a for a, _ in PRE if a not in USED] + [k for k in D if k not in USED]: print('не используется:', k[:80])
     for f, s in res.items():
-        s = s.replace("'lib/", "'../lib/").replace('"img/', '"../img/').replace("'img/", "'../img/").replace('src="config.js', 'src="../config.js').replace('src="models.js', 'src="../models.js')
+        s = s.replace("'lib/", "'../lib/").replace('"img/', '"../img/').replace("'img/", "'../img/").replace('src="config.js', 'src="../config.js').replace('src="models.js', 'src="../models.js').replace('src="rick.js', 'src="../rick.js')
         open(f'{R}/kk/{f}', 'w', encoding='utf-8').write(s)
