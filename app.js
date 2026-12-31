@@ -133,7 +133,8 @@ const MV=()=>{const a=+$('v1').value,b=+$('v2').value,S=mm=='same'?0:+$('S0').va
  if(mm=='toward'||mm=='chase'&&r>0){meet=S/r;tm=clamp(meet,.01,12)}
  const d=t=>mm=='toward'?Math.max(0,S-r*t):mm=='chase'?Math.max(0,S-r*t):S+r*t,x1=t=>mm=='apart'?-a*t:a*t,x2=t=>mm=='toward'?S-b*t:mm=='same'?b*t:S+b*t;
  const lo=mm=='apart'?-a*tm:0,hi=mm=='toward'?S:Math.max(x1(tm),x2(tm));return{a,b,S,plus,r,meet,tm,d,x1,x2,lo,hi:Math.max(hi,lo+1)}};
-const car=(g,x,y,col,dir,n)=>{g.save();g.translate(x,y);g.scale(dir,1);g.fillStyle=col;g.beginPath();g.moveTo(-24,0);g.lineTo(-24,-11);g.quadraticCurveTo(-23,-14,-15,-15);g.lineTo(-8,-25);g.lineTo(9,-25);g.lineTo(17,-15);g.quadraticCurveTo(25,-14,25,-8);g.lineTo(25,0);g.fill();g.fillStyle='#dff3ff';g.beginPath();g.moveTo(-10,-15);g.lineTo(-5,-22);g.lineTo(0,-22);g.lineTo(0,-15);g.moveTo(3,-15);g.lineTo(3,-22);g.lineTo(7,-22);g.lineTo(12,-15);g.fill();g.fillStyle='#1c1522';for(const q of[-13,13]){g.beginPath();g.arc(q,0,6,0,7);g.fill()}g.restore();say(g,n,x-dir*2,y-7,{c:'#fff',w:600,s:13})};
+const CI={};for(const n of['1-r','1-l','2-r','2-l']){const i=CI[n]=new Image;i.onload=()=>drawMove();i.src='img/car'+n+'.webp'}
+const car=(g,x,y,n,dir)=>{const i=CI[n+(dir>0?'-r':'-l')];if(!i.naturalWidth)return;const w=76,h=w*i.naturalHeight/i.naturalWidth;g.drawImage(i,x-w/2,y-h*.93,w,h)};
 const arrow=(g,x,y,l,col)=>{const s=Math.sign(l)||1;g.strokeStyle=g.fillStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x+l-s*6,y);g.stroke();g.beginPath();g.moveTo(x+l+s*3,y);g.lineTo(x+l-s*8,y-7);g.lineTo(x+l-s*8,y+7);g.fill()};
 const bars=(rows)=>rows.map(([l,ps])=>`<div>${l}</div><div class="why">${ps.map(([w,c,t])=>`<i style="width:${w}%;background:${c}">${t}</i>`).join('')}</div>`).join('');
 const drawMove=()=>{const s=MV(),t=s.tm*$('mvt').value/1000;V3.road?.({...s,t,mm});const [g,W,H]=fit($('road'),230),X=x=>44+(x-s.lo)/(s.hi-s.lo)*(W-88);
@@ -141,7 +142,7 @@ const drawMove=()=>{const s=MV(),t=s.tm*$('mvt').value/1000;V3.road?.({...s,t,mm
  const span=s.hi-s.lo,raw=span/(W<560?4:8),p=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(q=>q*p).find(q=>q>=raw);for(let v=Math.ceil(s.lo/st)*st;v<=s.hi+1e-6;v+=st){g.fillStyle=INK;g.fillRect(X(v)-1,184,2,8);say(g,f(v),X(v),204,{s:13})}say(g,'км',W-14,221,{s:13});
  const a=X(s.x1(t)),b=X(s.x2(t)),d1=mm=='apart'?-1:1,d2=mm=='toward'?-1:1;
  g.strokeStyle=INK;g.lineWidth=2;const l=Math.min(a,b),q=Math.max(a,b);g.beginPath();g.moveTo(l,34);g.lineTo(l,48);g.moveTo(l,41);g.lineTo(q,41);g.moveTo(q,34);g.lineTo(q,48);g.stroke();say(g,f(s.d(t),1)+' км',clamp((l+q)/2,50,W-50),20,{w:600,s:17});
- car(g,a,140,BL,d1,'1');car(g,b,176,RD,d2,'2');const al=(x,y,v,d,c)=>arrow(g,x+d*30,y-9,d*(12+v/130*(W<560?34:70)),c);al(a,140,s.a,d1,'#9fb0ff');al(b,176,s.b,d2,'#ffa78d');
+ car(g,a,141,'1',d1);car(g,b,179,'2',d2);const al=(x,y,v,d,c)=>arrow(g,x+d*40,y-11,d*(12+v/130*(W<560?34:70)),c);al(a,140,s.a,d1,'#9fb0ff');al(b,176,s.b,d2,'#ffa78d');
  $('mvto').textContent=hm(t);$('mvd').textContent=f(s.d(t),1)+' км';$('mvr').textContent=s.r==0?'0 км/ч':(mm=='chase'&&s.r<0?f(-s.r):f(s.r))+' км/ч';$('mvrl').textContent=mm=='toward'||mm=='chase'&&s.r>0?'скорость сближения':s.r==0?'расстояние не меняется':'скорость удаления';
  $('mvm').textContent=s.meet!=null?hm(s.meet):mm=='chase'?'никогда':f(s.d(1),1)+' км';$('mvml').textContent=s.meet!=null?(mm=='toward'?'до встречи':'до момента, когда догонит'):mm=='chase'?'не догонит: первый не быстрее':'будет через 1 час';
  $('v1o').textContent=s.a+' км/ч';$('v2o').textContent=s.b+' км/ч';$('S0o').textContent=s.S+' км';$('S0').closest('label').hidden=mm=='same';
