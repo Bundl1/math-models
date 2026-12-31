@@ -3,11 +3,13 @@
 const $ = i => document.getElementById(i), V3 = window.V3, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), num = (x, d = 1) => V3.f(x, d);
 let lib;
-const load = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js'; s.onload = () => { THREE.ColorManagement.legacyMode = false; ok(); }; s.onerror = no; document.head.append(s); }));
+// сначала своя копия библиотеки, затем запасной адрес
+const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = () => window.THREE ? ok() : no(new Error('библиотека 3D не прочиталась')); s.onerror = () => { s.remove(); no(new Error('библиотека 3D не загрузилась')); }; document.head.append(s); });
+const load = () => lib || (lib = script('lib/three.min.js').catch(() => script('https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js')).then(() => { THREE.ColorManagement.legacyMode = false; }).catch(e => { lib = null; throw e; }));
 
 // ---- общая сцена: свет, тени, размер, подписи, повороты и нажатия
 const stage = (el, ratio, fov) => {
-  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  let r; try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { try { r = new THREE.WebGLRenderer({ alpha: true, precision: 'mediump' }); } catch { throw new Error('браузер не дал включить 3D-графику (WebGL)'); } }
   r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .92; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   el.prepend(r.domElement); r.domElement.style.cssText = 'display:block;width:100%;height:100%';
   const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 1, .1, 200);
@@ -165,7 +167,17 @@ const lab = el => {
 };
 
 // ---- запуск по мере приближения; если 3D недоступно, остаются плоские схемы
-const boot = (id, build, after) => { const el = $(id), io = new IntersectionObserver(async e => { if (!e.some(x => x.isIntersecting)) return; io.disconnect(); try { await load(); await (document.fonts?.ready); build(el); el.classList.add('on'); after(); } catch (x) { el.remove(); console.warn('3D недоступно', x); } }, { rootMargin: '900px 0px' }); io.observe(el); };
+const boot = (id, build, after) => {
+  const el = $(id), run = async () => {
+    el.classList.remove('off'); el.setAttribute('role', 'img'); el.replaceChildren();
+    try { if (!V3) throw new Error('браузер держит старую версию сайта, обновите страницу'); await load(); await (document.fonts?.ready); build(el); el.classList.add('on'); after(); }
+    catch (x) {
+      console.warn('3D недоступно', x); el.style.height = ''; el.classList.remove('on'); el.classList.add('off'); el.setAttribute('role', 'group');
+      const p = document.createElement('p'), b = document.createElement('button'); p.textContent = '3D не запустилось: ' + x.message + '. Ниже обычная схема, она работает.'; b.type = 'button'; b.textContent = 'Попробовать ещё раз'; b.onclick = run; el.replaceChildren(p, b);
+    }
+  };
+  const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); run(); } }, { rootMargin: '900px 0px' }); io.observe(el);
+};
 boot('flat3', flat, () => { $('plan').style.display = 'none'; $('rooms3').hidden = false; });
 boot('road3', road, () => V3.drawMove());
 boot('lab3', lab, () => V3.drawTank());
