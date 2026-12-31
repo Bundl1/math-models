@@ -347,5 +347,5 @@ const seen=new WeakMap();let last=0;
 const cell=e=>{const a=+e.min||0,b=e.max===''?100:+e.max,s=Math.max((b-a)/20,+e.step||1);const g=+e.value<=a||+e.value+(+e.step||1)>b;return[g?'e'+e.value:Math.round((+e.value-a)/s),g]};
 addEventListener('pointerdown',e=>{const r=e.target;if(r.matches?.('input[type=range]'))seen.set(r,cell(r)[0])},true);
 addEventListener('input',e=>{const r=e.target;if(!e.isTrusted||!navigator.vibrate||!r.matches?.('input[type=range]'))return;
- const[c,edge]=cell(r),t=performance.now();if(seen.get(r)===c||(!edge&&t-last<45))return;seen.set(r,c);last=t;navigator.vibrate(edge?35:12)},true);
+ const[c,edge]=cell(r),t=performance.now();if(seen.get(r)===c||(!edge&&t-last<60))return;seen.set(r,c);last=t;navigator.vibrate(edge?60:25)},true);
 }
