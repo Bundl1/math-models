@@ -20,7 +20,7 @@ const stage = (el, ratio, fov) => {
   const frame = now => { req = 0; const dt = Math.min(.05, (now - prev) / 1000 || .016); prev = now; let more = false; for (const f of [...st.loops]) if (f(dt) === false) st.loops.delete(f); else more = true;
     st.before?.(); r.render(S, cam); for (const t of st.tags) { const p = t.at && t.at(); t.e.style.opacity = p ? 1 : 0; if (!p) continue; const q = p.clone().project(cam), ew = t.e.offsetWidth, eh = t.e.offsetHeight; t.e.style.transform = `translate(${clamp((q.x + 1) / 2 * st.w - ew / 2, 4, st.w - ew - 4)}px,${clamp((1 - q.y) / 2 * st.h - eh / 2, 4, st.h - eh - 4)}px)`; }
     if (more) st.draw(); };
-  st.draw = () => { if (vis && !req) req = requestAnimationFrame(frame); };
+  st.draw = () => { if (vis && !req && !st.dead) req = requestAnimationFrame(frame); };
   st.loop = f => { st.loops.add(f); st.draw(); };
   st.tag = (cls = '') => { const e = document.createElement('span'); e.className = 't3 ' + cls; el.append(e); const t = { e, at: null, set: s => { if (e.textContent !== s) e.textContent = s; } }; st.tags.push(t); return t; };
   const size = () => { st.w = el.clientWidth || 1; st.h = Math.round(clamp(st.w * ratio, 230, 460)); el.style.height = st.h + 'px'; r.setSize(st.w, st.h, false); cam.aspect = st.w / st.h; cam.updateProjectionMatrix(); st.draw(); };
@@ -33,6 +33,7 @@ const stage = (el, ratio, fov) => {
   r.domElement.onpointermove = e => { if (!d) return; d.m = Math.max(d.m, Math.hypot(e.clientX - d.x, e.clientY - d.y)); if (d.m > 6) { r.domElement.setPointerCapture(e.pointerId); st.drag = d.a - (e.clientX - d.x) * .008; st.draw(); } };
   r.domElement.onpointerup = e => { if (d && d.m <= 6) { const b = r.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cam); for (const h of ray.intersectObjects(S.children, true)) { let o = h.object; while (o && !o.userData.hit) o = o.parent; if (o) { o.userData.hit(); break; } } } d = null; };
   r.domElement.onpointercancel = () => d = null;
+  st.dispose = () => { st.dead = true; vis = false; st.loops.clear(); cancelAnimationFrame(req); st.ro.disconnect(); st.io.disconnect(); S.traverse(o => { o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { m.map?.dispose(); m.dispose(); } }); r.dispose(); r.forceContextLoss(); el.replaceChildren(); el.style.height = ''; };
   return st;
 };
 const V = (x, y, z) => new THREE.Vector3(x, y, z), std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .6, ...o });
@@ -41,6 +42,8 @@ const cyl = (a, b, h, n = 32, open = false) => new THREE.CylinderGeometry(a, b, 
 // брусок со скруглёнными рёбрами, низ на y = 0
 const rb = (w, h, d, q = .03) => { q = Math.min(q, w / 3, h / 3, d / 3); const s = new THREE.Shape(), x = w / 2 - q, y = d / 2 - q, c = Math.min(q, x, y); s.moveTo(-x + c, -y); s.lineTo(x - c, -y); s.quadraticCurveTo(x, -y, x, -y + c); s.lineTo(x, y - c); s.quadraticCurveTo(x, y, x - c, y); s.lineTo(-x + c, y); s.quadraticCurveTo(-x, y, -x, y - c); s.lineTo(-x, -y + c); s.quadraticCurveTo(-x, -y, -x + c, -y); const g = new THREE.ExtrudeGeometry(s, { depth: h - 2 * q, bevelSize: q, bevelThickness: q, bevelSegments: 3, curveSegments: 5 }); g.translate(0, 0, q); g.rotateX(-Math.PI / 2); return g; };
 const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; t.wrapS = t.wrapT = 1000; return t; };
+
+if (V3) V3.kit = { load, stage, V, std, add, cyl, rb, tex, num, clamp, mix, ease, still };
 
 // ================= КВАРТИРА 1 : 100
 const flat = el => {

@@ -66,7 +66,7 @@ window.Store = (() => {
     const c = new AbortController(), timer = setTimeout(() => c.abort(), 45000);
     let j;
     try {
-      const r = await fetch(url, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'test', id, code: get('code', ''), name: who.name, cls: who.cls, answers }) });
+      const r = await fetch(url, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'test', id, code: get('code', ''), name: who.name, cls: who.cls, answers, lang: document.documentElement.lang }) });
       j = await r.json();
     } catch { throw new Error('Нет связи с таблицей.'); } finally { clearTimeout(timer); }
     if (!j.ok) throw new Error(j.error === 'code' ? 'Неверный код класса: нажмите на своё имя вверху и исправьте его.' : 'Таблица не смогла проверить тест.');

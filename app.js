@@ -44,6 +44,7 @@ const mark=s=>s.replace(/\\text\{[^}]*\}|\\(?:[a-zA-Z]+|.)|[A-Za-z](?:_(?:\{(?:[
 const dec=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 const tex=(s,b)=>{s=dec(s);if(!window.katex)return`<i>${s.replace(/\\[dt]?frac(\d|\{[^{}]*\})(\d|\{[^{}]*\})/g,'($1)/($2)').replace(/\\cdot/g,'·').replace(/\\Rightarrow/g,'⇒').replace(/\\text/g,'').replace(/\\[a-z]+|\\./g,' ').replace(/[{}]/g,'').replace(/</g,'&lt;')}</i>`;return katex.renderToString(mark(s),{displayMode:!!b,throwOnError:false,strict:false,trust:c=>c.command=='\\htmlData'})};
 const tx=s=>s.replace(/\$\$([^$]+)\$\$/g,(_,m)=>tex(m,1)).replace(/\$([^$]+)\$/g,(_,m)=>tex(m));
+const nob=s=>s.replace(/км\/ч/g,'км/\u2060ч').replace(/(\d) (км|м|см|г|ч|мин)(?![а-яё])/g,'$1\u00a0$2');
 document.querySelectorAll('main p,main li,main .f,main td,main s,main .er span').forEach(e=>{if(e.innerHTML.includes('$'))e.innerHTML=tx(e.innerHTML)});
 const eq=(x,d=2)=>Math.abs(x*10**d-Math.round(x*10**d))<1e-6?'=':'\\approx ';
 const hm=t=>{let m=Math.round(t*60),h=Math.floor(m/60);m%=60;return[h||!m?h+' ч':'',m?m+' мин':''].filter(Boolean).join(' ')};
@@ -245,20 +246,23 @@ const total=CH.reduce((s,[c])=>s+TS[c].length,0),prog=()=>{Store.saveSolved(solv
 const near=(v,a)=>Math.abs(v-a)<=Math.max(1e-6,Math.abs(a)*.001);
 const inner=(t,id)=>t.k=='num'?`<div class="in"><input id="${id}" inputmode="decimal" autocomplete="off" aria-label="Ответ"> ${t.u}</div>`:t.k=='choice'?`<fieldset>${t.o.map((o,j)=>`<label><input type="radio" name="${id}" id="${id}_${j}" value="${j}"><span>${tx(o)}</span></label>`).join('')}</fieldset>`:`<div class="bl">${t.p.map((p,j)=>typeof p=='string'?`<span>${tx(p.replace('\\qquad','').replace('$\\;','$'))}</span>${p.includes('qquad')?'<span style="flex-basis:100%"></span>':''}`:`<select id="${id}_${j}" aria-label="Пропуск"><option value="">?</option>${p[0].map((o,n)=>`<option value="${n}">${o}</option>`).join('')}</select>`).join('')}</div>`;
 const plain=s=>s.replace(/\\dfrac(\d|\{[^{}]*\})(\d+|\{[^{}]*\})/g,'($1)/($2)').replace(/\\,/g,' ').replace(/\\cdot/g,'·').replace(/\{,\}/g,',').replace(/[${}\\]/g,'');
-const nm=(c,i)=>CH.find(x=>x[0]==c)[1]+', задание '+(i+1);
+const nm=(c,i)=>({scale:/*ru*/'Масштаб',move:/*ru*/'Движение',mix:/*ru*/'Растворы',work:/*ru*/'Работа'})[c]+/*ru*/', задание '+(i+1);
 // возвращает null, если ответа нет
 const read=(t,id,el)=>{if(t.k=='num'){const v=pos($(id).value);return isNaN(v)?null:{ok:near(v,t.a),v:f(v,4)+' '+t.u}}if(t.k=='choice'){const r=el.querySelector('input:checked');return r?{ok:+r.value==t.a,v:plain(t.o[r.value])}:null}const s=[...el.querySelectorAll('.bl select')];if(s.some(x=>!x.value))return null;return{ok:t.p.filter(p=>typeof p!='string').every((p,j)=>+s[j].value==p[1]),v:s.map(x=>x.selectedOptions[0].text).join('  ')}};
 const lock=(el,b)=>el.querySelectorAll('.in input,fieldset input,.bl select').forEach(x=>x.disabled=b);
-for(const[c]of CH){const box=document.querySelector(`[data-tasks=${c}]`);TS[c].forEach((t,i)=>{const id='t_'+c+i,el=document.createElement('div');el.className='t';const head=`<div class="k">Задание ${i+1}. ${t.t||KN[t.k]}</div><p>${tx(t.q)}</p>`;box.append(el);
+for(const[c]of CH){const box=document.querySelector(`[data-tasks=${c}]`);TS[c].forEach((t,i)=>{const id='t_'+c+i,el=document.createElement('div');el.className='t';const head=`<div class="k">Задание ${i+1}. ${t.t||KN[t.k]}</div><p>${tx(nob(t.q))}</p>`;box.append(el);
  if(t.k=='multi'){let n=0,tried=0;el.innerHTML=head+'<div class="ss"></div><div class="fb" aria-live="polite"></div>';const ss=el.querySelector('.ss'),fb=el.querySelector('.fb');let clean=true;
   const next=()=>{fb.innerHTML='';if(n==t.st.length){el.className='t ok';fb.innerHTML=`<b>${clean?'Верно, задача решена полностью.':'Задача разобрана.'}</b><button class="b o">Решить ещё раз</button>`;fb.querySelector('button').onclick=()=>{n=0;clean=true;ss.innerHTML='';el.className='t';next()};if(clean){solved[c+i]=1;prog()}Store.flush();return}
    const[q,a,u,s]=t.st[n],d=document.createElement('div');d.innerHTML=`<p style="margin-bottom:6px"><b>Шаг ${n+1}.</b> ${q}</p><div class="in"><input id="${id}_${n}" inputmode="decimal" autocomplete="off" aria-label="${q}"> ${u} <button class="b">Проверить</button></div>`;ss.append(d);const inp=d.querySelector('input'),bt=d.querySelector('button');
    const done=()=>{inp.disabled=true;bt.remove();el.className='t';d.insertAdjacentHTML('beforeend',`<p>${tx(s)}</p>`);n++;next();$(id+'_'+n)?.focus({preventScroll:true})};
-   bt.onclick=()=>{const v=pos(inp.value);if(isNaN(v)){fb.innerHTML='Введите число.';return}const good=near(v,a);Store.log({task:nm(c,i)+', шаг '+(n+1),q,answer:f(v,4)+' '+u,ok:good});if(good){done();return}el.className='t no';fb.innerHTML='<b>Пока неверно.</b>Исправьте число и проверьте снова или откройте решение шага.<br><button class="b o">Показать решение шага</button>';fb.querySelector('button').onclick=()=>{clean=false;Store.log({task:nm(c,i)+', шаг '+(n+1),q,answer:'открыл решение',ok:false});inp.value=f(a,4);done()}};inp.onkeydown=e=>{if(e.key=='Enter')bt.click()}};next();return}
+   bt.onclick=()=>{const v=pos(inp.value);if(isNaN(v)){fb.innerHTML='Введите число.';return}const good=near(v,a),k=n;Store.log({task:nm(c,i)+/*ru*/', шаг '+(n+1),q,answer:f(v,4)+' '+u,ok:good});if(!good){clean=false;inp.value=f(a,4)}bt.disabled=true;
+    V3.explain({c,i,n:k,ok:good,mine:f(v,4)+' '+u,right:f(a,4)+' '+u,html:tx(s),pic:V3.taskPic?.(c,i),next:k<t.st.length-1?'К следующему шагу':'Понятно',done})};inp.onkeydown=e=>{if(e.key=='Enter')bt.click()}};next();return}
  el.innerHTML=head+inner(t,id)+'<button class="b ck">Проверить</button><div class="fb" aria-live="polite"></div>';const ck=el.querySelector('.ck'),fb=el.querySelector('.fb');
  const again=()=>{lock(el,false);el.className='t';fb.innerHTML='';ck.hidden=false;el.querySelectorAll('.in input,.bl select').forEach(x=>x.value='');el.querySelectorAll('fieldset input').forEach(x=>x.checked=false)};
- const right=()=>t.k=='num'?`Ответ: ${f(t.a,4)} ${t.u}. `:t.k=='choice'?`Верный вариант: ${tx(t.o[t.a])}. `:'';
- ck.onclick=()=>{const r=read(t,id,el);if(!r){fb.textContent='Сначала дайте ответ.';return}Store.log({task:nm(c,i),q:plain(t.q),answer:r.v,ok:r.ok});lock(el,true);ck.hidden=true;el.className='t '+(r.ok?'ok':'no');if(r.ok){solved[c+i]=1;prog();fb.innerHTML=`<b>Верно!</b><p>${tx(t.s)}</p><button class="b o ag">Решить ещё раз</button>`}else{fb.innerHTML=`<b>Пока неверно.</b><button class="b ag">Попробовать ещё раз</button><button class="b o sh">Показать решение</button>`;fb.querySelector('.sh').onclick=e=>{Store.log({task:nm(c,i),q:plain(t.q),answer:'открыл решение',ok:false});e.target.outerHTML=`<p style="margin-top:10px">${right()}${tx(t.s)}</p>`}}fb.querySelector('.ag').onclick=again};
+ const right=()=>t.k=='num'?`${f(t.a,4)} ${t.u}`:t.k=='choice'?tx(t.o[t.a]):t.p.map(p=>typeof p=='string'?tx(p.replace('\\qquad','').replace('$\\;','$'))+(p.includes('qquad')?'&emsp; ':''):p[0][p[1]]).join(' ');
+ ck.onclick=()=>{const r=read(t,id,el);if(!r){fb.textContent='Сначала дайте ответ.';return}Store.log({task:nm(c,i),q:plain(t.q),answer:r.v,ok:r.ok});lock(el,true);ck.hidden=true;el.className='t '+(r.ok?'ok':'no');if(r.ok){solved[c+i]=1;prog()}
+  fb.innerHTML=r.ok?`<b>Верно!</b><p>${tx(t.s)}</p>`:`<b>Пока неверно.</b><p>Правильный ответ: ${right()}</p><p>${tx(t.s)}</p>`;fb.insertAdjacentHTML('beforeend',`<button class="b o ex3b">Объяснение в 3D</button><button class="b o ag">Решить ещё раз</button>`);
+  const show=()=>V3.explain({c,i,ok:r.ok,mine:t.k=='choice'?tx(t.o[el.querySelector('input:checked').value]):r.v,right:right(),html:tx(t.s),pic:V3.taskPic?.(c,i)});fb.querySelector('.ex3b').onclick=show;fb.querySelector('.ag').onclick=again;show()};
  el.querySelector('.in input')?.addEventListener('keydown',e=>{if(e.key=='Enter')ck.click()})})}
 
 // ================= ИТОГОВЫЙ ТЕСТ
@@ -277,7 +281,7 @@ const Q=[
  {c:3,b:1,k:'choice',q:'Трое одинаковых рабочих выполняют заказ за 10 часов. За сколько его выполнят пятеро таких же?',o:['6 ч','16 ч','8 ч','5 ч']},
  {c:3,b:2,k:'num',q:'Первый делает работу за 9 часов, второй за 18. Первый работал один 3 часа, потом подключился второй. Сколько часов они работали вместе?',u:'ч'}];
 const cls=['ch-scale','ch-move','ch-mix','ch-work'];
-const start=()=>{$('res').innerHTML='';$('tfin').hidden=false;$('qs').innerHTML=Q.map((q,i)=>`<div class="t ${cls[q.c]}" id="q${i}"><div class="k">Вопрос ${i+1}. ${CH[q.c][1]}, ${q.b==1?'1 балл':'2 балла'}</div><p>${tx(q.q)}</p>${inner(q,'qa'+i)}<div class="fb"></div></div>`).join('')};
+const start=()=>{$('res').innerHTML='';$('tfin').hidden=false;$('qs').innerHTML=Q.map((q,i)=>`<div class="t ${cls[q.c]}" id="q${i}"><div class="k">Вопрос ${i+1}. ${CH[q.c][1]}, ${q.b==1?'1 балл':'2 балла'}</div><p>${tx(nob(q.q))}</p>${inner(q,'qa'+i)}<div class="fb"></div></div>`).join('');V3.pics?.()};
 const msg=t=>$('res').innerHTML=`<p role="status"><b>${t}</b></p>`;let sent='',tid='',ask=0;
 if(!Store.online){$('tfin').disabled=true;$('tnote').textContent='Тест проверяет таблица учителя. Она ещё не подключена, поэтому завершить тест пока нельзя.'}
 $('tfin').onclick=async()=>{

@@ -87,10 +87,20 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 .t3{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;line-height:1.2;font-weight:600;white-space:nowrap;background:#ffffffd9;border-radius:7px;padding:3px 7px}.t3.dim{background:var(--blue);color:#fff}.t3.hot{background:var(--ink);color:#fff;z-index:2}.t3.big{font:800 17px/1.2 Onest,sans-serif;background:#fff}.t3.km{background:none;padding:0;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .pic{display:block;width:100%;max-width:480px;height:auto;margin:2px 0 14px;border-radius:10px;font:500 14px "Golos Text",system-ui,sans-serif;text-anchor:middle;fill:var(--ink)}.pic text.h{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 </style>
+<style>
+#lang{display:inline-flex;justify-self:start;width:max-content;align-items:center;min-height:44px;padding:4px 18px;margin-bottom:14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+#ex{border:0;padding:0;width:min(640px,calc(100vw - 20px));max-height:min(94dvh,860px);border-radius:20px;overflow:hidden;color:var(--ink);background:#fff}#ex[open]{display:flex;flex-direction:column;animation:exi .32s cubic-bezier(.2,1.3,.5,1)}#ex::backdrop{background:#14183ab3}@keyframes exi{from{transform:translateY(40px) scale(.94);opacity:0}}
+#exh{position:relative;overflow:hidden;flex:none;display:flex;align-items:center;gap:12px;padding:12px 18px;color:#fff;font:800 23px/1.2 Onest,sans-serif}.yes #exh{background:#13703c}.nope #exh{background:#b3261e}
+#exh svg{width:38px;flex:none}#exh circle{fill:#fff}#exh path{fill:none;stroke:#13703c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;animation:exd .6s .15s ease-out both}.nope #exh path{stroke:#b3261e}@keyframes exd{from{stroke-dashoffset:60}}
+#exh i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:exc 1.5s ease-in both}@keyframes exc{to{transform:translateY(90px) rotate(400deg)}}
+#exb{overflow:auto;padding:14px 18px 4px}#exr{display:grid;gap:4px;margin:0 0 12px}#exr[hidden]{display:none}#exr b{color:#13703c}#ex .s3{margin:0}#ex .s3.wait{height:230px;background:linear-gradient(100deg,#e9edf8 40%,#f7f9ff 50%,#e9edf8 60%) 0 0/220% 100%;animation:exw 1.2s linear infinite}@keyframes exw{from{background-position:120% 0}to{background-position:-100% 0}}#ex .s3.flat{height:auto;background:none}
+#ex p{color:var(--ink);font-size:16px}#excap{font-weight:600;margin:10px 0 8px}#exre{margin-bottom:10px}#exre[hidden]{display:none}#exf{flex:none;padding:10px 18px 16px;border-top:1px solid var(--line)}#exok{width:100%}
+@media(prefers-reduced-motion:reduce){#ex *,#ex{animation:none!important}}
+</style>
 <div id="sym" role="status" hidden></div>
 <div id="nav"><div class="w"><nav id="links" aria-label="Главы"></nav><button id="tot" aria-live="polite"></button></div><div id="bar"></div></div>
 <div id="hero"><div class="w">
-<div class="top"><h1>Масштаб, движение, растворы и работа</h1>
+<div class="top"><a id="lang" href="kk/" lang="kk" hreflang="kk">Қазақша</a><h1>Масштаб, движение, растворы и работа</h1>
 <p>Четыре темы кажутся разными, но устроены одинаково: есть величина «на единицу» (метров в сантиметре, километров в час, граммов в ста граммах, деталей в час), и её умножают на количество. Двигайте ползунки, смотрите, что меняется, и формулы станут понятны сами.</p></div>
 <div id="toc">
 <a class="ch-scale" href="#scale"><svg viewBox="0 0 260 150"><path d="M0 0h260v150H0z" fill="#dfe8cf"/><path d="M-5 40C60 20 80 90 140 74S220 110 265 92" fill="none" stroke="#7fb9ee" stroke-width="16"/><path d="M0 128 90 96 170 120 260 40M90 96 74 0" fill="none" stroke="#fff" stroke-width="7"/><path d="M40 114 90 96 170 120 212 82" class="da" fill="none" stroke="#2440d8" stroke-width="4" stroke-dasharray="12 10"/><circle cx="40" cy="114" r="8" fill="#2440d8"/><path d="M212 84c-18-22-14-38 0-38s18 16 0 38z" fill="#d93a16"/><circle cx="212" cy="59" r="5" fill="#fff"/></svg><b>Масштаб</b><span>Карты и навигаторы, планы квартир, чертежи деталей, модели</span></a>
@@ -225,9 +235,11 @@ label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex 
 <section id="test"><div class="w"><h2>Итоговый тест</h2><p>12 вопросов по всем темам, максимум 16 баллов. Пропущенный вопрос считается ошибкой.</p><p id="tnote" style="font-weight:600"></p><div id="res" aria-live="polite"></div><div id="qs"></div><div class="row"><button class="b" id="tfin">Завершить тест</button><button class="b o" id="tre">Начать заново</button></div></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script src="config.js?v=9"></script>
-<script src="store.js?v=9"></script>
-<script src="app.js?v=9"></script>
-<script src="visuals.js?v=9"></script>
-<script src="scenes.js?v=9"></script>
+<script src="config.js?v=10"></script>
+<script src="store.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="visuals.js?v=10"></script>
+<script src="scenes.js?v=10"></script>
+<script src="models.js?v=10"></script>
+<script src="explain.js?v=10"></script>
 </body></html>

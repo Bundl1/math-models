@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Масштаб, қозғалыс, ерітінділер, жұмыс</title>
+<meta name="claude:search" content="Мектеп математикасы бойынша қазақ тіліндегі интерактивті мақала: масштаб, әртүрлі бағыттағы қозғалыс, ерітінділердің концентрациясы және бірлескен жұмыс. Жанды модельдер, калькуляторлар, тексерілетін тапсырмалар және қорытынды тест.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Onest:wght@600;800&display=swap">
+<style>
+:root{--ink:#14183a;--soft:#555b7d;--line:#d5d9ea;--pale:#f3f5fc;--blue:#2440d8;--red:#d93a16;--teal:#08707c;--yel:#ffc629;--c:var(--blue);--on:#fff;--tc:var(--c)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{color-scheme:light;margin:0;background:#fff;color:var(--ink);font:17px/1.6 'Golos Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Onest,'Golos Text',sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+p,ul,ol{margin:0 0 14px;max-width:68ch}ul,ol{padding-left:22px}li{margin-bottom:6px}a{color:inherit}
+.w{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+.ch-scale{--c:#2440d8;--tc:#2440d8}.ch-move{--c:#d93a16;--tc:#c23110}.ch-mix{--c:#08707c;--tc:#08707c}.ch-work{--c:#ffc629;--on:#14183a;--tc:#8a5a00}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.b{min-height:44px;border:0;border-radius:10px;padding:9px 18px;font-weight:600;background:var(--c);color:var(--on)}.b.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.b:hover{filter:brightness(.94)}.b:disabled{opacity:.45;cursor:default}
+input:not([type=range]):not([type=radio]),select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:6px 10px;font-size:16px}
+input[type=range]{width:100%;height:32px;accent-color:var(--tc);margin:0;display:block}:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
+.katex{font-size:1.1em}.katex-display{margin:12px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:left}.katex-display>.katex{text-align:left}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#nav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+#bar{height:4px;background:var(--blue);width:100%;transform:scaleX(0);transform-origin:left}
+#nav .w{display:flex;align-items:center;gap:12px}
+#links{display:flex;overflow-x:auto;flex:1;scrollbar-width:none}
+#links a{flex:none;padding:12px 11px;text-decoration:none;font-weight:500;font-size:15px;color:var(--soft);border-bottom:3px solid transparent}
+#links a.on{color:var(--ink);border-color:var(--c)}#links small{font-size:13px}
+#tot{flex:none;font-size:14px;font-weight:600;white-space:nowrap}
+#hero{background-image:linear-gradient(#e3e8fb 1px,transparent 1px),linear-gradient(90deg,#e3e8fb 1px,transparent 1px);background-size:24px 24px;padding-block:clamp(26px,4.5vw,56px)}
+h1{font-size:clamp(32px,5.4vw,58px);font-weight:800;max-width:18ch}
+#hero .top{display:grid;gap:18px 48px;margin-bottom:26px}#hero p{margin:0}
+@media(min-width:860px){#hero .top{grid-template-columns:1.1fr 1fr;align-items:end}}
+#toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#toc a{background:var(--c);color:var(--on);border-radius:16px;padding:0 0 16px;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+#toc a:hover{transform:translateY(-4px)}#toc svg{display:block;width:100%;height:auto}#toc b{font:800 clamp(17px,2vw,22px)/1.15 Onest,sans-serif;padding:14px 16px 6px}#toc span{padding:0 16px;font-size:15px;line-height:1.4}
+@media(max-width:860px){#toc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){#toc span{font-size:14px;padding-inline:12px}#toc b{padding-inline:12px}}
+#toc+p{margin-top:16px!important;display:flex;flex-wrap:wrap;gap:4px 22px;max-width:none}#toc+p a{font-weight:600;padding:8px 0}
+@keyframes ca{to{transform:translateX(52px)}}@keyframes cb{to{transform:translateX(-52px)}}.ca{animation:ca 3s ease-in-out infinite alternate}.cb{animation:cb 3s ease-in-out infinite alternate}
+@keyframes gr{from{transform:scaleX(.25)}}.gr{animation:gr 3s ease-in-out infinite alternate}@keyframes dash{to{stroke-dashoffset:-44}}.da{animation:dash 2.4s linear infinite}@keyframes up{from{transform:translateY(16px)}}.up{animation:up 3s ease-in-out infinite alternate}
+</style>
+<style>
+#tot{background:none;border:0;padding:6px 0;min-height:44px;text-align:right;line-height:1.25}#tot small{display:block;font-weight:500;font-size:13px;color:var(--soft)}#tot small.bad{color:#b3261e}
+dialog{border:0;border-radius:18px;padding:24px;width:min(460px,calc(100vw - 32px));color:var(--ink);box-shadow:0 20px 60px #14183a55}dialog::backdrop{background:#14183a88}dialog h2{font-size:26px;margin-bottom:10px}dialog label{display:block;font-weight:600;margin-bottom:12px}dialog input{width:100%;margin-top:4px}dialog p{font-size:15px;color:var(--soft)}
+</style>
+<dialog id="who" aria-labelledby="whoh"><form id="whof"><h2 id="whoh">Кім шешеді?</h2><p id="whon"></p><label>Аты-жөні<input id="wn" maxlength="60" autocomplete="off" required></label><label>Сыныбы<input id="wc" maxlength="20" autocomplete="off" required></label><label>Сынып коды (мұғалім берген болса)<input id="wk" maxlength="40" autocomplete="off"></label><p id="whoe" style="color:#b3261e" role="alert"></p><div class="row"><button class="b">Сақтау</button><button type="button" class="b o" id="wx">Жабу</button></div><button type="button" class="b o" id="wr">Есебімді көшіру</button></form></dialog>
+<style>
+.katex [data-v]{color:var(--tc);cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.katex [data-v]::after{content:"";position:absolute;inset:-2px -1px;border-radius:5px;background:var(--c);opacity:.13;transition:opacity .15s}
+.katex [data-v]::before{content:"";position:absolute;inset:-9px -4px}
+.katex [data-v]:hover::after{opacity:.2}.katex [data-v].cur::after{opacity:.32}
+label .katex [data-v],#sym .katex [data-v],.leg button .katex [data-v],s .katex [data-v]{color:inherit;cursor:inherit;pointer-events:none}label .katex [data-v]::after,#sym .katex [data-v]::after,.leg button .katex [data-v]::after,s .katex [data-v]::after{display:none}
+#sym{position:absolute;z-index:8;width:min(290px,calc(100vw - 20px));background:#fff;border:2px solid var(--c);border-radius:14px;padding:12px 16px 14px;box-shadow:0 12px 34px #14183a40;font-size:16px;line-height:1.4}
+#sym .sy{font-size:26px;line-height:1.2;color:var(--tc);margin-bottom:4px}#sym b{font-size:18px}#sym p{margin:4px 0 8px}#sym small{font-size:14px;color:var(--soft)}
+#sym>button{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}
+.leg{margin-top:20px}.leg p{margin-bottom:8px}.leg div{display:flex;flex-wrap:wrap;gap:8px}.leg button{min-width:48px;min-height:46px;border:2px solid var(--c);border-radius:10px;background:#fff;color:var(--tc);padding:4px 12px;font-size:18px}.leg button.cur{background:var(--c);color:var(--on)}
+</style>
+<style>
+#maproute{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#maproute button{padding:6px 8px;font-size:15px}
+.lane{position:relative;height:104px;overflow:hidden;border-bottom:1px solid var(--line)}
+.run{position:absolute;bottom:-3px;left:0;display:flex;visibility:hidden}.man{height:96px;display:block}.run b{position:absolute;left:0;right:0;top:-2px;text-align:center;font-size:13px;transform:translateX(-34px);white-space:nowrap}
+.small .man{height:48px}.small b{top:2px;transform:translateX(-36px)}.l{transform:scaleX(-1)}.duo .man{height:84px}.duo .man+.man{margin-left:6px}
+.go .run{visibility:visible;animation:rr 6s linear both}.go .l{animation-name:rl}.go .small{animation-delay:.9s}.go .run:not(.small){z-index:1}
+@keyframes rr{from{left:-190px}to{left:100%}}@keyframes rl{from{left:100%;transform:scaleX(-1)}to{left:-190px;transform:scaleX(-1)}}
+.go .th{transform-origin:38px 58px;animation:th .64s ease-in-out infinite}.go .sn{transform-origin:38px 74px;animation:sn .64s linear infinite}.go .ua{transform-origin:39px 35px;animation:ua .64s ease-in-out infinite}.go .bob{animation:bb .32s ease-in-out infinite alternate}
+@keyframes th{0%,100%{transform:rotate(-42deg)}50%{transform:rotate(36deg)}}@keyframes sn{0%,100%{transform:rotate(8deg)}40%{transform:rotate(16deg)}72%{transform:rotate(95deg)}}@keyframes ua{0%,100%{transform:rotate(40deg)}50%{transform:rotate(-46deg)}}@keyframes bb{to{transform:translateY(-4px)}}
+.drop{position:absolute;left:56px;top:38px;width:6px;height:8px;border-radius:50% 50% 50% 50%/65% 65% 40% 40%;background:#2ba5b0;animation:dr 1s ease-in infinite}@keyframes dr{from{transform:none}to{transform:translate(-60px,52px);opacity:.2}}
+.plank{position:absolute;left:14px;right:0;top:-8px;height:9px;border-radius:3px;background:#c98f4a;border:2px solid #14183a}
+.duo .ua{animation:none!important;transform:rotate(-150deg);transform-origin:39px 35px}
+.door{display:flex;align-items:center;gap:16px;height:226px;border-bottom:1px solid var(--line)}
+.door button{flex:none;position:relative;margin-left:44px;width:118px;height:184px;padding:0;border:0;background:none;perspective:620px;opacity:0;pointer-events:none;transition:opacity .5s}
+.door.was button{opacity:.38;pointer-events:auto}.door.was button:hover{opacity:.75}.door.open button{opacity:1!important}
+.room,.leaf{position:absolute;inset:0;border-radius:8px 8px 0 0}.room{background:var(--c);overflow:hidden;box-shadow:inset 0 0 0 3px var(--ink);visibility:hidden;transition:visibility 0s .6s}.door.open .room{visibility:visible;transition-delay:0s}
+.room svg{position:absolute;left:4px;bottom:0;width:110px;transform:translateY(100%);transition:transform .35s ease-in}.door.open .room svg{transform:none;transition:transform .5s cubic-bezier(.2,1.5,.5,1) .4s}
+.leaf{background:#fff;border:2px dashed var(--ink);transform-origin:left;transition:transform .6s ease-in-out .15s}.door.open .leaf{border-style:solid;transform:rotateY(-124deg);transition-delay:0s}
+.leaf i{position:absolute;right:11px;top:52%;width:10px;height:10px;border-radius:9px;background:var(--ink)}
+.door p{position:relative;margin:0;max-width:44ch;padding:12px 16px;border:2px solid var(--ink);border-radius:16px;background:#fff;font-size:16px;line-height:1.4;font-weight:500;opacity:0;transform:scale(.85);transform-origin:left;transition:.25s}
+.door.open p{opacity:1;transform:none;transition:.35s .75s}.door p::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:#fff;border:solid var(--ink);border-width:0 0 2px 2px;transform:translateY(-50%) rotate(45deg)}
+.wave{transform-origin:88px 142px}.door.open .wave{animation:wv .5s ease-in-out .9s 6 alternate}@keyframes wv{from{transform:rotate(-6deg)}to{transform:rotate(16deg)}}.door.open .eye{transform-origin:50px 67px;animation:bl 2.6s 1s infinite}@keyframes bl{0%,92%,100%{transform:none}96%{transform:scaleY(.1)}}
+@media(max-width:480px){.door{gap:12px}.door button{width:88px;height:146px;margin-left:30px}.room svg{width:82px}.door p{font-size:15px;padding:10px 12px}}
+</style>
+<style>
+.s3{position:relative;overflow:hidden;border-radius:14px;display:none;background:#e9edf8;user-select:none;-webkit-user-select:none}.s3.on{display:block;margin-bottom:12px}
+.s3:not(.on){display:block;height:1px;background:none}.s3.off{height:auto;background:#fff4d6;padding:12px 14px;margin-bottom:12px;user-select:text;-webkit-user-select:text}.s3.off p{margin:0 0 8px;font-size:15px}
+.t3{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;line-height:1.2;font-weight:600;white-space:nowrap;background:#ffffffd9;border-radius:7px;padding:3px 7px}.t3.dim{background:var(--blue);color:#fff}.t3.hot{background:var(--ink);color:#fff;z-index:2}.t3.big{font:800 17px/1.2 Onest,sans-serif;background:#fff}.t3.km{background:none;padding:0;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.pic{display:block;width:100%;max-width:480px;height:auto;margin:2px 0 14px;border-radius:10px;font:500 14px "Golos Text",system-ui,sans-serif;text-anchor:middle;fill:var(--ink)}.pic text.h{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+</style>
+<style>
+#lang{display:inline-flex;justify-self:start;width:max-content;align-items:center;min-height:44px;padding:4px 18px;margin-bottom:14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+#ex{border:0;padding:0;width:min(640px,calc(100vw - 20px));max-height:min(94dvh,860px);border-radius:20px;overflow:hidden;color:var(--ink);background:#fff}#ex[open]{display:flex;flex-direction:column;animation:exi .32s cubic-bezier(.2,1.3,.5,1)}#ex::backdrop{background:#14183ab3}@keyframes exi{from{transform:translateY(40px) scale(.94);opacity:0}}
+#exh{position:relative;overflow:hidden;flex:none;display:flex;align-items:center;gap:12px;padding:12px 18px;color:#fff;font:800 23px/1.2 Onest,sans-serif}.yes #exh{background:#13703c}.nope #exh{background:#b3261e}
+#exh svg{width:38px;flex:none}#exh circle{fill:#fff}#exh path{fill:none;stroke:#13703c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;animation:exd .6s .15s ease-out both}.nope #exh path{stroke:#b3261e}@keyframes exd{from{stroke-dashoffset:60}}
+#exh i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:exc 1.5s ease-in both}@keyframes exc{to{transform:translateY(90px) rotate(400deg)}}
+#exb{overflow:auto;padding:14px 18px 4px}#exr{display:grid;gap:4px;margin:0 0 12px}#exr[hidden]{display:none}#exr b{color:#13703c}#ex .s3{margin:0}#ex .s3.wait{height:230px;background:linear-gradient(100deg,#e9edf8 40%,#f7f9ff 50%,#e9edf8 60%) 0 0/220% 100%;animation:exw 1.2s linear infinite}@keyframes exw{from{background-position:120% 0}to{background-position:-100% 0}}#ex .s3.flat{height:auto;background:none}
+#ex p{color:var(--ink);font-size:16px}#excap{font-weight:600;margin:10px 0 8px}#exre{margin-bottom:10px}#exre[hidden]{display:none}#exf{flex:none;padding:10px 18px 16px;border-top:1px solid var(--line)}#exok{width:100%}
+@media(prefers-reduced-motion:reduce){#ex *,#ex{animation:none!important}}
+</style>
+<div id="sym" role="status" hidden></div>
+<div id="nav"><div class="w"><nav id="links" aria-label="Тараулар"></nav><button id="tot" aria-live="polite"></button></div><div id="bar"></div></div>
+<div id="hero"><div class="w">
+<div class="top"><a id="lang" href="../" lang="ru" hreflang="ru">Русский</a><h1>Масштаб, қозғалыс, ерітінділер және жұмыс</h1>
+<p>Төрт тақырып әртүрлі көрінгенімен, құрылысы бірдей: «бірлікке келетін» шама бар (сантиметрдегі метр, сағаттағы километр, жүз грамдағы грамм, сағаттағы бөлшек), оны мөлшерге көбейтеді. Жүгірткілерді жылжытыңыз, не өзгеретінін бақылаңыз, сонда формулалар өздігінен түсінікті болады.</p></div>
+<div id="toc">
+<a class="ch-scale" href="#scale"><svg viewBox="0 0 260 150"><path d="M0 0h260v150H0z" fill="#dfe8cf"/><path d="M-5 40C60 20 80 90 140 74S220 110 265 92" fill="none" stroke="#7fb9ee" stroke-width="16"/><path d="M0 128 90 96 170 120 260 40M90 96 74 0" fill="none" stroke="#fff" stroke-width="7"/><path d="M40 114 90 96 170 120 212 82" class="da" fill="none" stroke="#2440d8" stroke-width="4" stroke-dasharray="12 10"/><circle cx="40" cy="114" r="8" fill="#2440d8"/><path d="M212 84c-18-22-14-38 0-38s18 16 0 38z" fill="#d93a16"/><circle cx="212" cy="59" r="5" fill="#fff"/></svg><b>Масштаб</b><span>Карталар мен навигаторлар, пәтер пландары, бөлшек сызбалары, модельдер</span></a>
+<a class="ch-move" href="#move"><svg viewBox="0 0 260 150"><path d="M0 0h260v150H0z" fill="#ffd9c7"/><circle cx="205" cy="40" r="20" fill="#fff3d2"/><path d="M0 96C50 60 90 88 130 74s90-10 130 14v62H0z" fill="#f3a988"/><path d="M0 104h260v46H0z" fill="#3b2a3a"/><path d="M0 127h260" stroke="#fff" stroke-width="3" stroke-dasharray="16 14"/><g class="ca"><image href="../img/car1-r.webp" x="2" y="68" width="100" height="56"/></g><g class="cb"><image href="../img/car2-l.webp" x="156" y="94" width="100" height="56"/></g></svg><b>Қозғалыс</b><span>Жолдағы уақыт, кездесу мен басып озу, пойыз кестесі</span></a>
+<a class="ch-mix" href="#mix"><svg viewBox="0 0 260 150"><path d="M0 0h260v150H0z" fill="#cfeef0"/><path d="M0 128h260v22H0z" fill="#9fd3d6"/><path d="M92 20v104q0 8 8 8h60q8 0 8-8V20" fill="#fff"/><g class="up"><path d="M95 66q18-7 36 0t34 0v56q0 7-7 7h-56q-7 0-7-7z" fill="#2ba5b0"/><g fill="#06434a"><circle cx="110" cy="84" r="4"/><circle cx="128" cy="100" r="4"/><circle cx="150" cy="86" r="4"/><circle cx="112" cy="112" r="4"/><circle cx="146" cy="114" r="4"/><circle cx="132" cy="80" r="4"/></g></g><path d="M86 20h88M92 20v104q0 8 8 8h60q8 0 8-8V20M168 46h-14M168 66h-20M168 86h-14M168 106h-20" fill="none" stroke="#14183a" stroke-width="4" stroke-linecap="round"/></svg><b>Ерітінділер</b><span>Дәріхана мен ас үй, тұздықтар, бояулар, химиялық тәжірибелер</span></a>
+<a class="ch-work" href="#work"><svg viewBox="0 0 260 150"><path d="M0 0h260v150H0z" fill="#fff0c2"/><path d="M24 98h212v28H24z" fill="#fff" stroke="#14183a" stroke-width="4"/><g class="gr" style="transform-origin:26px 0"><path d="M26 100h96v24H26z" fill="#2440d8"/><path d="M122 100h60v24h-60z" fill="#d93a16"/></g><g stroke="#14183a" stroke-width="4"><circle cx="78" cy="40" r="15" fill="#ffd9b8"/><path d="M52 84q0-26 26-26t26 26z" fill="#2440d8"/><path d="M62 38q0-19 16-19t16 19z" fill="#ffc629"/><circle cx="170" cy="40" r="15" fill="#e8b48c"/><path d="M144 84q0-26 26-26t26 26z" fill="#d93a16"/><path d="M154 38q0-19 16-19t16 19z" fill="#ffc629"/></g></svg><b>Бірлескен жұмыс</b><span>Жөндеу мен құрылыс, сорғылар мен құбырлар, екі принтермен басып шығару</span></a>
+</div><p><a href="#formulas">Барлық формулалар</a><a href="#test">Қорытынды тест</a></p>
+</div></div>
+
+<style>
+.ch>header{background:var(--c);color:var(--on);padding-block:clamp(30px,5vw,64px)}
+.ch h2,#formulas h2,#test h2{font-size:clamp(30px,4.6vw,50px);font-weight:800}.ch>header p{margin:14px 0 0;font-size:19px;max-width:56ch}
+.st{padding-block:clamp(24px,3.2vw,40px);border-bottom:1px solid var(--line)}
+.st h3{font-size:clamp(21px,2.4vw,27px);margin-bottom:14px;color:var(--tc)}.st h4{font-size:18px;margin:22px 0 8px}.st h4:first-child{margin-top:0}
+@media(min-width:940px){.st:not(.full){display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px}}
+.lab{background:var(--pale);border-radius:18px;padding:clamp(14px,2.2vw,26px);margin-bottom:22px}.lab h4{font-size:20px;margin:0 0 6px}
+.lab canvas{display:block;width:100%;background:#fff;border-radius:12px}
+.two{display:grid;gap:18px 26px}@media(min-width:860px){.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.ctl label{display:block;font-weight:500;font-size:16px;margin-bottom:8px}.ctl label span{display:flex;justify-content:space-between;gap:10px}.ctl output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.seg button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 13px;font-weight:500;font-size:16px}.seg button[aria-pressed=true]{background:var(--c);color:var(--on);border-color:var(--c)}
+.nums{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0}.nums div{font-size:15px;color:var(--soft)}.nums b{display:block;font:800 clamp(24px,3.4vw,34px)/1.15 Onest,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.out{background:#fff;border-radius:12px;padding:12px 16px;margin-top:12px}.out p:last-child{margin:0}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}.row label{font-weight:500;font-size:15px}.row label>*{display:block}.row label i{display:flex;gap:6px;font-style:normal}.row input:not([type=range]){width:120px}.row label.ctl{font-size:16px}.row label.ctl output{display:inline}
+.why{display:flex;height:42px;border-radius:9px;overflow:hidden;margin:6px 0;font-weight:600;font-size:14px;background:#fff}.why i{font-style:normal;display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden;transition:width .25s}
+.f{font-size:19px;margin:6px 0 14px;overflow-x:auto;overflow-y:hidden}.say{font-weight:600;border-top:2px solid var(--c);border-bottom:2px solid var(--c);padding:12px 0;margin-block:18px}
+.ex{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}.ex p{margin-bottom:10px}.ex ol{margin:0}
+.er{display:grid;gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}.er s{color:#b3261e;text-decoration-thickness:2px}@media(min-width:680px){.er{grid-template-columns:1fr 1.4fr}}
+.pn{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding-block:26px 60px}.pn a{display:inline-flex;align-items:center;text-decoration:none}
+.t{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}.t.ok{border-color:#1c8a4c}.t.no{border-color:#c7362b}.t .k{font-size:14px;color:var(--soft);margin-bottom:4px}.t fieldset{border:0;padding:0;margin:0 0 12px}.t fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;padding:5px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer}.t fieldset label:has(:checked){border-color:var(--tc);background:var(--pale)}.t input[type=radio]{width:20px;height:20px;accent-color:var(--tc);flex:none}
+.t .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.t .in input{width:130px}.t .bl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:12px;font-size:19px}.fb{margin-top:12px}.fb>b{display:block;margin-bottom:6px}.ok .fb>b{color:#13703c}.no .fb>b{color:#b3261e}.fb .b{margin:4px 8px 4px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+</style>
+<main>
+<article class="ch ch-scale" id="scale"><header><div class="w"><h2>Масштаб</h2><p>Қаланы бір парақ қағазға сыйғызып, бірде-бір қашықтықты жоғалтпау жолы</p></div></header><div class="w">
+<section class="st"><h3>Өмірлік жағдай</h3><div><p>Сіз бейтаныс қаладасыз, қолыңызда қағаз карта бар. Онда вокзалдан музейге дейін 6 см. Жаяу барасыз ба, әлде такси шақырасыз ба? Картада «1 : 50 000» деп жазылған, шешім қабылдауға осының өзі жеткілікті.</p></div></section>
+<section class="st"><h3>Қарапайым түсіндірме</h3><div><p>Жер бетін фотосурет сияқты барлық бағытта бірдей қыстық деп елестетіңіз. Егер бәрі 50 000 есе кішірейсе, картаның әр сантиметрі бұрын 50 000 см, яғни 500 м кесінді болған.</p><p>Демек, картадағы 6 см — 500 м-ден алты кесінді, барлығы 3 км. Біз жай ғана бірдей бөліктерді қостық, ал бірдей бөліктерді қосу дегеніміз — көбейту.</p></div></section>
+<section class="st"><h3>Математикалық модель</h3><div><p><b>Масштаб</b> — картадағы кесінді ұзындығының сол кесіндінің жер бетіндегі ұзындығына қатынасы, мұнда екі ұзындық та бірдей өлшем бірлігімен жазылуы керек.</p><div class="f">$$\frac{l}{L}=\frac{1}{M}$$</div><p>Мұнда $l$ — картадағы қашықтық, $L$ — нақты қашықтық, $M$ — неше есе кішірейтілгені. $M$ неғұрлым үлкен болса, масштаб соғұрлым ұсақ: параққа көбірек сыяды, бірақ ұсақ бөлшектер азаяды.</p>
+<h4>Өлшем бірліктерін айналдыру</h4><p>Есептеуді сантиметрмен жүргізіп, жауапты айналдырған ыңғайлы:</p><div class="f">$1\text{ м}=100\text{ см},\quad 1\text{ км}=1000\text{ м}=100\,000\text{ см}$</div><p>Жылдам тәсіл: картаның 1 см-інде неше метр бар екенін білу үшін $M$-нің соңындағы екі нөлді алып тастаңыз. Километрді білу үшін бес нөлді алып тастаңыз. 1 : 50 000 үшін 500 м немесе 0,5 км шығады.</p></div></section>
+<section class="st"><h3>Формулаларды қорытып шығару</h3><div><p>Картаның бір сантиметріне жер бетінің $M$ сантиметрі сәйкес келеді. Екі сантиметрге екі есе көп, ал $l$ сантиметрге $l$ есе көп:</p><div class="f">$$L=l\cdot M$$</div><p>Нақты қашықтық белгілі болса, керісінше сұраймыз: оған ұзындығы $M$ болатын неше кесінді сыяды? Бұл — бөлу:</p><div class="f">$$l=\frac{L}{M}$$</div><p>Ал екі қашықтық та өлшенсе, біреуі екіншісінен неше есе үлкен екенін табамыз:</p><div class="f">$$M=\frac{L}{l}$$</div>
+<h4>Ал аудан ше?</h4><p>$1:M$ масштабты планда ұзындық та, ен де кішірейтілген. Сондықтан аудан $M\cdot M$ есе кішірейеді:</p><div class="f">$$S_{\text{нақты}}=S_{\text{план}}\cdot M^2$$</div></div></section>
+<section class="st full"><h3>Интерактивті карта</h3>
+<div class="lab"><h4>Масштабты өзгертіп, А және Б нүктелерін жылжытыңыз</h4><p>Алдымен нүктелерді параққа бекітіп, жүгірткіні жылжытыңыз: сантиметр сол күйі, ал километр өседі. Содан кейін жер бетіне бекітіңіз: километр сол күйі, ал сантиметр өзгереді.</p><div class="seg" id="mapworld"><button data-v="aktobe" aria-pressed="true">Ақтөбе</button><button data-v="town" aria-pressed="false">Оқу қаласы</button></div><div class="seg" id="maproute" aria-label="Дайын маршруттар"></div><div class="seg" id="mapmode"><button data-v="sheet" aria-pressed="true">Нүктелер параққа бекітілген</button><button data-v="ground" aria-pressed="false">Нүктелер жер бетіне бекітілген</button></div>
+<div class="two"><div style="position:relative"><canvas id="map" tabindex="0" aria-label="А және Б нүктелері бар карта. Бағыттауыштар Б нүктесін жылжытады"></canvas><a id="mapatt" href="https://www.openstreetmap.org/copyright" style="position:absolute;right:0;top:0;background:#ffffffe0;font-size:13px;padding:3px 8px;border-radius:0 12px 0 8px">© OpenStreetMap қатысушылары</a></div><div class="ctl"><div id="mapc"></div><div class="nums"><div><b id="mapl"></b>картада</div><div><b id="mapL"></b>жер бетінде</div></div><div class="out" id="mapf" aria-live="polite"></div></div></div><p id="mapnote" style="font-size:15px;margin:10px 0 0"></p></div>
+<div class="two"><div class="lab"><h4>Масштаб калькуляторы</h4><div class="seg" id="scmode"><button data-v="L" aria-pressed="true">Нақты қашықтықты табу</button><button data-v="l" aria-pressed="false">Картадағы ұзындықты табу</button><button data-v="M" aria-pressed="false">Масштабты табу</button></div><div class="row" id="scin"></div><div class="out" id="scout" aria-live="polite"></div></div>
+<div class="lab"><h4>1 : 100 масштабтағы пәтер</h4><p>Бөлмені немесе жиһазды басыңыз. Көріністі саусақпен бүйірге бұруға болады.</p><div class="seg" id="planmode" hidden><button type="button" data-v="0" aria-pressed="true">Үстінен қарағандағы план</button><button type="button" data-v="1" aria-pressed="false">3D</button></div><div class="s3" id="flat3" role="img" aria-label="Жиһазы бар пәтердің 3D моделі"></div><div class="seg" id="rooms3" hidden></div><svg id="plan" viewBox="0 0 300 230" style="width:100%;max-height:260px;display:block" role="group" aria-label="Пәтер планы"></svg><div class="out" id="planout" aria-live="polite"></div></div></div></section>
+<section class="st"><h3>Мысалдарды талдау</h3><div>
+<div class="ex"><p><b>1-мысал.</b> 1 : 50 000 масштабты картада вокзал мен музейдің арасы 6 см. Қанша жүру керек?</p><ol><li>Көбейтеміз: $L=6\cdot 50\,000=300\,000$ см.</li><li>Айналдырамыз: $300\,000:100\,000=3$ км.</li><li>Ойша тексереміз: 1 см — 0,5 км, осындай алты бөлік 3 км береді. Жаяу шамамен 40 минут.</li></ol></div>
+<div class="ex"><p><b>2-мысал.</b> Соқпақтың ұзындығы 4,5 км. 1 : 25 000 масштабты картада ол қандай болады?</p><ol><li>Сантиметрге айналдырамыз: $4{,}5\text{ км}=450\,000$ см.</li><li>Бөлеміз: $l=450\,000:25\,000=18$ см.</li></ol></div>
+<div class="ex"><p><b>3-мысал.</b> 1 : 50 масштабты планда бөлме $8\times6$ см. Оның ауданы қандай?</p><ol><li>Ұзындығы: $8\cdot50=400$ см $=4$ м. Ені: $6\cdot50=300$ см $=3$ м.</li><li>Ауданы: $4\cdot3=12\text{ м}^2$.</li><li>$M^2$ арқылы тексеру: $48\cdot50^2=120\,000\text{ см}^2=12\text{ м}^2$.</li></ol></div></div></section>
+<section class="st"><h3>Жиі кездесетін қателер</h3><div>
+<div class="er"><s>1 : 100 000 масштабы 1 : 10 000-нан ірірек</s><span>Керісінше. Жүз мыңнан бір он мыңнан бірден кіші, сондықтан бұл ұсағырақ масштаб.</span></div>
+<div class="er"><s>3 км : 50 000 = 0,00006 см</s><span>Алдымен бірдей өлшем бірлігі: 3 км = 300 000 см, содан кейін ғана бөлеміз. 6 см шығады.</span></div>
+<div class="er"><s>Ауданды $M$-ге көбейткен</s><span>Екі қабырғасы да кішірейтілген, сондықтан ауданды $M^2$-қа көбейтеді.</span></div></div></section>
+<section class="st"><h3>Өздік жаттығу</h3><div data-tasks="scale"></div></section>
+<div class="pn"><a class="b o" href="#hero">← Мазмұнына</a><a class="b" href="#move">Әрі қарай: қозғалыс →</a></div></div></article>
+
+<article class="ch ch-move" id="move"><header><div class="w"><h2>Әртүрлі бағыттағы қозғалыс</h2><p>Бір-біріне қарай жүргенде жылдамдықтар неге қосылады, ал қуғанда неге азайтылады</p></div></header><div class="w">
+<section class="st"><h3>Өмірлік жағдай</h3><div><p>Сіз бен досыңыздың арасы 300 км, екеуіңіз бір уақытта бір-біріңізге қарай шығасыздар. Сіздің жылдамдығыңыз 70 км/сағ, досыңыздікі 80 км/сағ. Жол бойындағы кафеден үстелге қай уақытқа тапсырыс беру керек?</p></div></section>
+<section class="st"><h3>Қарапайым түсіндірме</h3><div><p>Көліктерді емес, олардың арасындағы аралықты бақылаңыз. Бірінші сағатта сіз бұл аралықтың 70 км-ін өз жағыңыздан, досыңыз 80 км-ін өз жағынан «жейді». Бірге ол әр сағатта 150 км-ге қысқарады.</p><p>Енді досыңыз сіздің алдыңызда, сол бағытта келе жатыр деп елестетіңіз. Сіз бір сағатта аралықты өз километрлеріңізге қысқартасыз, бірақ ол сол сағатта оны өз километрлеріне қайта ұзартады. Тек айырма ғана қалады.</p></div></section>
+<section class="st"><h3>Математикалық модель</h3><div><p><b>Жылдамдық</b> — уақыт бірлігінде қандай жол жүрілгенін көрсетеді. Тұрақты $v$ жылдамдықпен $t$ уақытта жүрілген жол:</p><div class="f">$$S=v\cdot t,\qquad v=\frac{S}{t},\qquad t=\frac{S}{v}$$</div><p><b>Салыстырмалы жылдамдық</b> — екі нысанның арақашықтығы уақыт бірлігінде қаншаға өзгеретінін көрсетеді. Қашықтық азайса, оны жақындау жылдамдығы, артса, алшақтау жылдамдығы деп атайды.</p>
+<div class="scroll"><table><tr><th>Қозғалыс<th>Қашықтық<th>Жылдамдық</tr><tr><td>Бір-біріне қарай<td>азаяды<td>$v_1+v_2$</tr><tr><td>Қарама-қарсы жаққа<td>артады<td>$v_1+v_2$</tr><tr><td>Қуу, $v_1>v_2$<td>азаяды<td>$v_1-v_2$</tr><tr><td>Бір бағытта, артта қала отырып<td>артады<td>$v_1-v_2$</tr></table></div></div></section>
+<section class="st"><h3>Формулаларды қорытып шығару</h3><div><p><b>Бір-біріне қарай.</b> $t$ уақытта бірінші $v_1t$, екінші $v_2t$ жол жүрді. Кездескен сәтте олар бірге бүкіл $S$ жолды жүріп өтті:</p><div class="f">$$v_1t+v_2t=S\;\Rightarrow\;(v_1+v_2)\,t=S\;\Rightarrow\;t=\frac{S}{v_1+v_2}$$</div><p><b>Қуу.</b> Қуып жетуші екіншінің бүкіл жолын және бастапқы $S$ аралығын жүріп өтті:</p><div class="f">$$v_1t=v_2t+S\;\Rightarrow\;(v_1-v_2)\,t=S\;\Rightarrow\;t=\frac{S}{v_1-v_2}$$</div><p>Егер $v_1\le v_2$ болса, аралық қысқармайды және қуып жету мүмкін емес. Формула бұл туралы ескертеді: бөлімінде нөл немесе теріс сан тұрады.</p><p><b>Алшақтау.</b> Пайымдау дәл сондай, тек аралық бастапқы $S_0$-ден өседі:</p><div class="f">$$S=S_0+v_{\text{алш}}\cdot t$$</div></div></section>
+<section class="st full"><h3>Жанды модель</h3>
+<div class="lab"><h4>Екі автомобиль</h4><div class="seg" id="mvmode"><button data-v="toward" aria-pressed="true">Бір-біріне қарай</button><button data-v="apart" aria-pressed="false">Қарама-қарсы жаққа</button><button data-v="chase" aria-pressed="false">Қуу</button><button data-v="same" aria-pressed="false">Бір бағытта</button></div>
+<div class="s3" id="road3" role="img" aria-label="Екі автомобилі бар 3D жол"></div><canvas id="road" aria-label="Екі автомобиль қозғалысының анимациясы"></canvas>
+<div class="row" style="margin-top:12px;align-items:center"><button class="b" id="mvplay">Кеттік</button><button class="b o" id="mvreset">Басынан</button><label class="ctl" style="flex:1 1 220px">Уақыт: <output id="mvto"></output><input type="range" id="mvt" min="0" max="1000" value="0" aria-label="Қозғалыс уақыты"></label></div>
+<div class="nums"><div><b id="mvd"></b>автомобильдердің арасы</div><div><b id="mvr"></b><span id="mvrl"></span></div><div><b id="mvm"></b><span id="mvml"></span></div></div>
+<div class="two"><div><canvas id="mvg" aria-label="Қашықтықтың уақытқа тәуелділік графигі"></canvas></div><div class="ctl" id="mvc"></div></div>
+<h4 style="margin-top:18px">Әр сағатта аралық қалай өзгереді</h4><div id="mvw"></div><div class="out" id="mvf" aria-live="polite"></div></div>
+<div class="lab"><h4>Қозғалыс есептерінің калькуляторы</h4><div class="seg" id="mcmode"><button data-v="toward" aria-pressed="true">Бір-біріне қарай</button><button data-v="apart" aria-pressed="false">Қарама-қарсы жаққа</button><button data-v="chase" aria-pressed="false">Қуу</button><button data-v="same" aria-pressed="false">Бір бағытта</button></div><div class="row"><label>Нені табу керек<select id="mcu"><option value="t">уақыт</option><option value="S">қашықтық</option><option value="a">біріншінің жылдамдығы</option><option value="b">екіншінің жылдамдығы</option></select></label></div><div class="row" id="mcin"></div><div class="out" id="mcout" aria-live="polite"></div></div></section>
+<section class="st"><h3>Мысалдарды талдау</h3><div>
+<div class="ex"><p><b>1-мысал.</b> Қашықтық 300 км, жылдамдықтары 70 және 80 км/сағ, бір-біріне қарай келеді. Қашан кездеседі?</p><ol><li>Жақындау жылдамдығы: $70+80=150$ км/сағ.</li><li>Уақыт: $t=300:150=2$ сағ.</li><li>Тексеру: $70\cdot2+80\cdot2=140+160=300$ км. Дұрыс.</li></ol></div>
+<div class="ex"><p><b>2-мысал.</b> Жаяу адам ауылдан 5 км/сағ жылдамдықпен шықты. 2 сағаттан кейін артынан 15 км/сағ жылдамдықпен велосипедші шықты. Ол жаяу адамды қашан және қай жерде қуып жетеді?</p><ol><li>Жаяу адамның озған жолы: $5\cdot2=10$ км.</li><li>Жақындау жылдамдығы: $15-5=10$ км/сағ.</li><li>Қуып жету уақыты: $10:10=1$ сағ.</li><li>Орны: ауылдан $15\cdot1=15$ км. Жаяу адам 3 сағ жүріп, $5\cdot3=15$ км өтті. Сәйкес келеді.</li></ol></div>
+<div class="ex"><p><b>3-мысал.</b> Екі пойыздың арасы 20 км, олар қарама-қарсы жаққа 60 және 75 км/сағ жылдамдықпен барады. 3 сағаттан кейін қашықтық қандай болады?</p><ol><li>Алшақтау жылдамдығы: $60+75=135$ км/сағ.</li><li>3 сағатта $135\cdot3=405$ км қосылады.</li><li>Барлығы: $20+405=425$ км.</li></ol></div></div></section>
+<section class="st"><h3>Жиі кездесетін қателер</h3><div>
+<div class="er"><s>«Бір-біріне қарай жүрсе қосамыз, алшақтаса азайтамыз»</s><span>Екі жағдайда да қосамыз: әрқайсысы аралықты бір жаққа өзгертеді. Бір бағытта жүргенде ғана азайтамыз.</span></div>
+<div class="er"><s>Біреуінің бұрын шыққанын ұмытып кеткен</s><span>Алдымен екеуі де қозғалып жатқан сәттегі аралықты табыңыз, содан кейін ғана формуланы қолданыңыз.</span></div>
+<div class="er"><s>60 км/сағ · 30 мин = 1800 км</s><span>Уақыт сағатпен алынуы керек: 30 мин = 0,5 сағ, жол 30 км.</span></div></div></section>
+<section class="st"><h3>Өздік жаттығу</h3><div data-tasks="move"></div></section>
+<div class="pn"><a class="b o" href="#scale">← Масштаб</a><a class="b" href="#mix">Әрі қарай: ерітінділер →</a></div></div></article>
+
+<article class="ch ch-mix" id="mix"><header><div class="w"><h2>Ерітінділердің концентрациясы</h2><p>Суды қосуға да, буландыруға да болады, ал қант ешқайда кетпейді</p></div></header><div class="w">
+<section class="st"><h3>Өмірлік жағдай</h3><div><p>Сіз шәрбат қайнаттыңыз, ол тым тәтті болып шықты. Дұрыс болуы үшін қанша су құю керек? Шамалап құю қауіпті: артық құйсаңыз, буландыруға тура келеді.</p></div></section>
+<section class="st"><h3>Қарапайым түсіндірме</h3><div><p>Шәрбаттағы қантты бірдей 40 түйіршік деп елестетіңіз. Су құйғанда түйіршіктер бұрынғыдай 40 болып қалады, тек үлкенірек көлемге тарайды. Әр қасықтың тәттілігі азаяды, бірақ кәстрөлдегі қанттың барлығы сол күйі қалады.</p><p>Ерітіндіге арналған есептердің барлығы дерлік бір сұрақпен шешіледі: <b>еріген зат қанша және ол өзгере ме?</b></p></div></section>
+<section class="st"><h3>Математикалық модель</h3><div><p>Ерітінді еріткіштен (әдетте су) және еріген заттан тұрады. Оның массасы олардың қосындысына тең:</p><div class="f">$$m=m_{\text{су}}+m_{\text{з}}$$</div><p><b>Концентрация</b> (массалық үлес) ерітінді массасының қандай бөлігі зат екенін көрсетеді:</p><div class="f">$$p=\frac{m_{\text{з}}}{m}\cdot100\%$$</div><p>20 пайыздық ерітінді дегеніміз — әрбір 100 г <b>ерітіндіде</b>(суда емес) 20 г зат бар. Ондағы су 80 г.</p></div></section>
+<section class="st"><h3>Формулаларды қорытып шығару</h3><div><p>Анықтамадан заттың массасы бірден шығады:</p><div class="f">$$m_{\text{з}}=\frac{p}{100}\cdot m$$</div><p><b>Сақталу заңы.</b> Су құйғанда, буландырғанда және араластырғанда зат пайда болмайды да, жоғалмайды да. Сондықтан шынымен өзгерген массаны ғана өзгертеміз.</p><p>$x$ грамм су қосылды: зат бұрынғыдай, ерітінді ауырлады.</p><div class="f">$$p_{\text{жаңа}}=\frac{m_{\text{з}}}{m+x}\cdot100\%$$</div><p>$x$ грамм су буландырылды: зат бұрынғыдай, ерітінді жеңілдеді.</p><div class="f">$$p_{\text{жаңа}}=\frac{m_{\text{з}}}{m-x}\cdot100\%$$</div><p>$x$ грамм зат қосылды: екі масса да артады.</p><div class="f">$$p_{\text{жаңа}}=\frac{m_{\text{з}}+x}{m+x}\cdot100\%$$</div><p>Екі ерітінді араластырылды: заттар қосылды, массалар да қосылды.</p><div class="f">$$p=\frac{p_1m_1+p_2m_2}{m_1+m_2}$$</div></div></section>
+<section class="st full"><h3>Жанды модель</h3>
+<div class="lab"><h4>Зертхана</h4><p id="labtx" hidden>Шүмекті, қант салынған құтыны немесе плитаны басыңыз. Қара түйіршіктер — қант, әрқайсысы 4 г.</p><div class="s3" id="lab3" role="img" aria-label="3D зертхана: таразыдағы стақан, шүмек және қант"></div><div class="seg" id="labbt" hidden><button type="button" data-id="xw" data-v="50">+50 г су</button><button type="button" data-id="xs" data-v="20">+20 г қант</button><button type="button" data-id="xe" data-v="50">50 г буландыру</button><button type="button">Басынан</button></div><h4 style="margin-top:20px">Сол стақан сызбада</h4><p>Әр нүкте — 4 г қант. Су құйыңыз немесе буландырыңыз да, нүктелер санын бақылаңыз.</p><div class="two"><canvas id="tank" aria-label="Ерітіндісі бар стақан"></canvas><div><div class="ctl" id="tkc"></div><button class="b o" id="tkr">Бастапқы ерітіндіні қайтару</button></div></div><div class="nums"><div><b id="tkp"></b>концентрация</div><div><b id="tks"></b>қант</div><div><b id="tkm"></b>бүкіл ерітінді</div></div><div class="out" id="tkf" aria-live="polite"></div></div>
+<div class="lab"><h4>Екі ерітіндіні араластырамыз</h4><div class="two"><canvas id="mixc" aria-label="Екі ерітінді және олардың қоспасы"></canvas><div><div class="ctl" id="mxc"></div><button class="b" id="mxp">Барлығын құю</button></div></div><h4 style="margin-top:18px">Қоспа қай жерде болады</h4><canvas id="mxl" aria-label="Концентрация шкаласы"></canvas><div class="out" id="mxf" aria-live="polite"></div></div></section>
+<section class="st"><h3>Мысалдарды талдау</h3><div>
+<div class="ex"><p><b>1-мысал.</b> 170 г суға 30 г тұз ерітілді. Концентрациясы қандай?</p><ol><li>Ерітіндінің массасы: $170+30=200$ г.</li><li>Концентрациясы: $\dfrac{30}{200}\cdot100\%=15\%$.</li></ol></div>
+<div class="ex"><p><b>2-мысал.</b> 200 г 20 пайыздық шәрбат бар. Ол 8 пайыздық болуы үшін қанша су құю керек?</p><ol><li>Қант: $0{,}2\cdot200=40$ г. Бұл сан өзгермейді.</li><li>Енді 40 г 8%-ды құрауы керек: $m=40:0{,}08=500$ г.</li><li>Құю керек: $500-200=300$ г су.</li></ol></div>
+<div class="ex"><p><b>3-мысал.</b> 300 г 10 пайыздық және 200 г 35 пайыздық ерітінді араластырылды.</p><ol><li>Зат: $0{,}1\cdot300+0{,}35\cdot200=30+70=100$ г.</li><li>Ерітінді: $300+200=500$ г.</li><li>Концентрациясы: $\dfrac{100}{500}\cdot100\%=20\%$. Ол 10%-ға жақынырақ, өйткені бірінші ерітінді көбірек.</li></ol></div>
+<div class="ex"><p><b>4-мысал.</b> 12 пайыздық тұздық алу үшін 600 г 5 пайыздық тұздықтан қанша су буландыру керек?</p><ol><li>Тұз: $0{,}05\cdot600=30$ г, ол қалады.</li><li>Жаңа масса: $30:0{,}12=250$ г.</li><li>Буландыру керек: $600-250=350$ г.</li></ol></div></div></section>
+<section class="st"><h3>Жиі кездесетін қателер</h3><div>
+<div class="er"><s>170 г суға 30 г тұз: $\frac{30}{170}\approx18\%$</s><span>Бүкіл ерітіндінің массасына, яғни 200 г-ға бөлу керек. Дұрыс жауап 15%.</span></div>
+<div class="er"><s>10% пен 35% қоспада 22,5% береді</s><span>Арифметикалық орта тек массалар тең болғанда жарайды. Пайыздарды емес, заттың грамдарын қосыңыз.</span></div>
+<div class="er"><s>Буландырғанда тұзды да азайтып жіберген</s><span>Тек су буланады. Тұздың массасы сол күйі, сондықтан концентрация артады.</span></div></div></section>
+<section class="st"><h3>Өздік жаттығу</h3><div data-tasks="mix"></div></section>
+<div class="pn"><a class="b o" href="#move">← Қозғалыс</a><a class="b" href="#work">Әрі қарай: бірлескен жұмыс →</a></div></div></article>
+
+<article class="ch ch-work" id="work"><header><div class="w"><h2>Бірлескен жұмыс</h2><p>Жұмыс жылдамдығын қосуға болады, ал уақытты қосуға болмайды</p></div></header><div class="w">
+<section class="st"><h3>Өмірлік жағдай</h3><div><p>Бір шебер дуалды 6 сағатта, екіншісі 3 сағатта бояйды. Бірге кіріссе, қашан бітіреді? 9 сағатта да, 4,5 сағатта да емес екені анық: бірге ең жылдам шеберден де тезірек болуы керек.</p></div></section>
+<section class="st"><h3>Қарапайым түсіндірме</h3><div><p>Бір сағатта не жасалғанын қараңыз. Бірінші дуалдың алтыдан бірін, екінші үштен бірін бояп үлгереді. Бірге бір сағатта жартысы дайын. Демек, бүкіл дуалға 2 сағат кетеді.</p><p>Бұл — бір-біріне қарай қозғалыс есебінің дәл өзі: жолдың орнына жұмыс, ал әрқайсысы оны өз шетінен бастайды.</p></div></section>
+<section class="st"><h3>Математикалық модель</h3><div><p><b>Өнімділік</b> $p$ — уақыт бірлігінде жасалған жұмыс көлемі, яғни жұмыстың «жылдамдығы». $t$ уақытта орындалған көлем:</p><div class="f">$$A=p\cdot t,\qquad p=\frac{A}{t},\qquad t=\frac{A}{p}$$</div><p>Көлем белгісіз болса («дуалды бояу»), бүкіл жұмыс бірге тең деп алынады. Сонда жұмысты $t$ сағатта бітіретін адам бір сағатта $\dfrac1t$ бөлігін жасайды.</p></div></section>
+<section class="st"><h3>Формулаларды қорытып шығару</h3><div><p>Орындаушылар $t$ сағат бір мезгілде істейді және бір-біріне кедергі жасамайды. Бірінші $p_1t$, екінші $p_2t$ жасады, ал бірге бүкіл жұмысты:</p><div class="f">$$p_1t+p_2t=A\;\Rightarrow\;t=\frac{A}{p_1+p_2}$$</div><p>$A=1$, $p_1=\dfrac1{t_1}$, $p_2=\dfrac1{t_2}$ деп қоямыз:</p><div class="f">$$\frac1t=\frac1{t_1}+\frac1{t_2}$$</div><p>Үшінші орындаушы тағы бір қосылғыш қосады. Ал біреу кейін келсе немесе ерте кетсе, уақытты құрамы өзгермейтін аралықтарға бөліп, жасалғанын қосыңыз:</p><div class="f">$$p_1\cdot(\text{біріншінің уақыты})+p_2\cdot(\text{екіншінің уақыты})=A$$</div></div></section>
+<section class="st full"><h3>Жанды модель</h3>
+<div class="lab"><h4>Бригада бөлшек жасайды</h4><div class="seg" id="wkn"><button data-v="2" aria-pressed="true">Екі орындаушы</button><button data-v="3" aria-pressed="false">Үш орындаушы</button></div><div id="wkbar" style="position:relative;height:56px;background:#fff;border:3px solid var(--ink);border-radius:12px;overflow:hidden;display:flex"></div>
+<div class="row" style="margin-top:12px;align-items:center"><button class="b" id="wkplay">Жұмысты бастау</button><button class="b o" id="wkreset">Басынан</button><label class="ctl" style="flex:1 1 220px">Уақыт: <output id="wkto"></output><input type="range" id="wkt" min="0" max="1000" value="0" aria-label="Жұмыс уақыты"></label></div>
+<div class="nums"><div><b id="wkd"></b>жасалды</div><div><b id="wkf"></b>жұмыс аяқталады</div></div><div id="wkc" class="ctl"></div>
+<div class="two" style="margin-top:14px"><div><h4>Кім қашан жұмыс істеді</h4><div id="wkg"></div><h4 style="margin-top:16px">Қанша уақыт керек</h4><div id="wkcmp"></div></div><div class="out" id="wks" style="margin:0" aria-live="polite"></div></div></div></section>
+<section class="st"><h3>Мысалдарды талдау</h3><div>
+<div class="ex"><p><b>1-мысал.</b> Шеберлер дуалды 6 және 3 сағатта бояйды. Бірге неше сағатта?</p><ol><li>Бір сағатта бірге дуалдың $\dfrac16+\dfrac13=\dfrac16+\dfrac26=\dfrac12$ бөлігі.</li><li>Уақыт: $1:\dfrac12=2$ сағ.</li></ol></div>
+<div class="ex"><p><b>2-мысал.</b> Бір сорғы бассейнді 10 сағ, екіншісі 15 сағ толтырады. Бірінші 5 сағат жалғыз жұмыс істеді, содан кейін екіншісі қосылды. Бассейн барлығы қанша уақытта толды?</p><ol><li>Бірінші бассейннің $5\cdot\dfrac1{10}=\dfrac12$ бөлігін толтырып үлгерді. $\dfrac12$ бөлігі қалды.</li><li>Бірге бір сағатта: $\dfrac1{10}+\dfrac1{15}=\dfrac3{30}+\dfrac2{30}=\dfrac16$.</li><li>Қалғаны: $\dfrac12:\dfrac16=3$ сағ.</li><li>Барлығы: $5+3=8$ сағ.</li></ol></div>
+<div class="ex"><p><b>3-мысал.</b> Үш адам 120 бөлшек жасайды. Олар сағатына 10, 12 және 8 бөлшек шығарады. Неше сағатта бітіреді және кім қанша жасайды?</p><ol><li>Жалпы өнімділік: $10+12+8=30$, яғни сағатына 30 бөлшек.</li><li>Уақыт: $120:30=4$ сағ.</li><li>Үлестері: 40, 48 және 32 бөлшек. Барлығы 120.</li></ol></div></div></section>
+<section class="st"><h3>Жиі кездесетін қателер</h3><div>
+<div class="er"><s>6 сағ + 3 сағ = 9 сағ</s><span>Екеуі бірге жалғыз істегеннен ұзақ істеуі мүмкін емес. Өнімділіктерді қосады.</span></div>
+<div class="er"><s>(6 + 3) : 2 = 4,5 сағ</s><span>Екінші шебер жалғыз 3 сағатта бітіреді, көмекшімен одан да тез болуы керек.</span></div>
+<div class="er"><s>Жауабы: $\frac12$ сағат</s><span>Мұндағы $\frac12$ — бір сағатта жасалған жұмыс бөлігі. Уақытты табу үшін 1-ді осы бөлікке бөліңіз: 2 сағат.</span></div></div></section>
+<section class="st"><h3>Өздік жаттығу</h3><div data-tasks="work"></div></section>
+<div class="pn"><a class="b o" href="#mix">← Ерітінділер</a><a class="b" href="#formulas">Әрі қарай: барлық формулалар →</a></div></div></article>
+
+<style>
+#formulas{background:var(--pale);padding-block:clamp(34px,5vw,64px)}#fg{display:grid;gap:14px;margin:24px 0}@media(min-width:700px){#fg{grid-template-columns:1fr 1fr}}
+#fg div{background:#fff;border-radius:16px;padding:0 20px 14px;overflow:hidden}#fg h3{background:var(--c);color:var(--on);margin:0 -20px 14px;padding:12px 20px;font-size:20px}#fg p{margin-bottom:12px;overflow-x:auto;overflow-y:hidden}
+#test{padding-block:clamp(34px,5vw,64px) 70px}#test>.w>p{margin:14px 0 22px}#res{margin-bottom:24px}.score{font:800 clamp(48px,9vw,88px)/1 Onest,sans-serif}.rb{display:grid;grid-template-columns:minmax(0,170px) 1fr 48px;gap:12px;align-items:center;margin:8px 0}.rb i{height:22px;background:var(--pale);border-radius:6px;overflow:hidden}.rb i u{display:block;height:100%;background:var(--c)}
+</style>
+<section id="formulas"><div class="w"><h2>Негізгі формулалар</h2><div id="fg">
+<div class="ch-scale"><h3>Масштаб 1 : M</h3><p>Нақты қашықтық: $L=l\cdot M$</p><p>Картада: $l=\dfrac{L}{M}$</p><p>Масштаб: $M=\dfrac{L}{l}$</p><p>Аудан: $S_{\text{нақты}}=S_{\text{план}}\cdot M^2$</p></div>
+<div class="ch-move"><h3>Қозғалыс</h3><p>Жол: $S=v\cdot t$</p><p>Бір-біріне қарай және алшақтағанда: $v_{\text{сал}}=v_1+v_2$</p><p>Бір бағытта: $v_{\text{сал}}=v_1-v_2$, мұнда $v_1>v_2$</p><p>Кездескенге дейінгі уақыт: $t=\dfrac{S}{v_{\text{сал}}}$</p></div>
+<div class="ch-mix"><h3>Ерітінділер</h3><p>Концентрация: $p=\dfrac{m_{\text{з}}}{m}\cdot100\%$</p><p>Заттың массасы: $m_{\text{з}}=\dfrac{p}{100}\cdot m$</p><p>Су құйылса не буланса: $m_{\text{з}}$ өзгермейді</p><p>Қоспа: $p=\dfrac{p_1m_1+p_2m_2}{m_1+m_2}$</p></div>
+<div class="ch-work"><h3>Жұмыс</h3><p>Көлемі: $A=p\cdot t$</p><p>Бірге: $t=\dfrac{A}{p_1+p_2}$</p><p>Әрқайсысының уақыты арқылы: $\dfrac1t=\dfrac1{t_1}+\dfrac1{t_2}$</p><p>Уақыттары әртүрлі болса: $p_1\cdot(\text{біріншінің уақыты})+p_2\cdot(\text{екіншінің уақыты})=A$</p></div></div><a class="b" href="#test" style="display:inline-flex;align-items:center;text-decoration:none">Қорытынды тестке →</a></div></section>
+<section id="test"><div class="w"><h2>Қорытынды тест</h2><p>Барлық тақырып бойынша 12 сұрақ, ең көбі 16 ұпай. Өткізіп алған сұрақ қате деп есептеледі.</p><p id="tnote" style="font-weight:600"></p><div id="res" aria-live="polite"></div><div id="qs"></div><div class="row"><button class="b" id="tfin">Тестті аяқтау</button><button class="b o" id="tre">Қайта бастау</button></div></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="../config.js?v=10"></script>
+<script src="store.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="visuals.js?v=10"></script>
+<script src="scenes.js?v=10"></script>
+<script src="../models.js?v=10"></script>
+<script src="explain.js?v=10"></script>
+</body></html>
